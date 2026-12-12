@@ -133,11 +133,7 @@
       <li>Ring-to-ring and knob-to-pin gaps went from 0.40 to <strong>0.35&nbsp;mm</strong> (knob gap 0.373 → 0.323&nbsp;mm).</li>
       <li>The dial ticks went from 0.6 to 0.8&nbsp;mm tall so they print as a separate color.</li>
     </ul>
-    <p>Gizmo also built a clearance test coupon: four sets of sun, planet, and ring with flank clearance of 0.15, 0.20, 0.25, and 0.30&nbsp;mm per side, plus a knob and pin fit test, all flat on the bed.</p>
-    <aside class="coming-soon" aria-label="Pending detail">
-      <p>Coming soon</p>
-      <!-- TODO: was the coupon printed, and which clearance did Joe pick? The files only record the setup. -->
-    </aside>
+    <p>The rev B clearances, including the roughly 0.25&nbsp;mm gear gap, were Gizmo’s own design choice, based on its review of the recommended clearance practices for the printer. Gizmo also modeled a clearance test coupon with flank clearances of 0.15 to 0.30&nbsp;mm per side, but it was never printed.</p>
 
     <h3 id="handle-revision">The crank: what was wrong and how it changed</h3>
     <p>This is the part that took the most iterations.</p>
@@ -148,7 +144,13 @@
       <p>“I would like a test which is a revision to the wolfrom toy where the transition to the angled crank arm I’d smoothed out, like lofted sections.”</p>
       <cite>Joe · Dec 8, 2026, 9:27 PM PT</cite>
     </blockquote>
-    <p><strong>Rev C goal.</strong> Replace the joint with one flowing shape, while keeping every printing rule intact: crank radius 28&nbsp;mm, arm at 45°, knob sleeve and gap unchanged, nothing over 45° from vertical, nothing bulging below Z = 24.2&nbsp;mm, minimum wall 1.2&nbsp;mm.</p>
+    <p><strong>Rev C goal.</strong> Replace the joint with one flowing shape, while keeping every printing rule intact:</p>
+    <ul>
+      <li>The crank radius stays 28&nbsp;mm, the arm stays at 45°, and the knob sleeve and its gap to the pin stay as they were.</li>
+      <li>Nothing may overhang more than 45° from vertical.</li>
+      <li>Nothing may bulge out from the shaft below Z = 24.2&nbsp;mm, which is just above the dial.</li>
+      <li>Minimum wall 1.2&nbsp;mm.</li>
+    </ul>
     <p>The tool for this is a <strong>loft</strong>: SolidCraft blends a series of cross-sections into one smooth solid. The renders below show the crank at each stage.</p>
 
     <div class="handle-strip" aria-label="Handle revision stages">
@@ -170,12 +172,9 @@
       </figure>
     </div>
 
-    <aside class="coming-soon" aria-label="Pending detail">
-      <p>Coming soon</p>
-      <!-- TODO: Joe's feedback between draft 1 and draft 2, if any. It isn't in the files. -->
-    </aside>
+    <p>Both loft drafts were built on the evening of Dec 8, 2026. Going from draft 1 to draft 2 was Gizmo’s own iteration: it fixed the top end, where the arm ended in a square cut with a visible step and lip against the knob boss, and left the lower bend as it was. There was no feedback from Joe between those two drafts.</p>
 
-    <p>Joe’s review of the drafts, in his words:</p>
+    <p>The next day, Joe reviewed the result and called out the bulge:</p>
     <blockquote class="pull-quote">
       <p>“Please get rid of the weird bulge and make the transitions across both top and bottom much smoother like automotive level looking good”</p>
       <cite>Joe · Dec 9, 2026</cite>
@@ -242,11 +241,7 @@
       <p>“Once the other print is ready, the printer is clear and you can send it and kick off the next print”</p>
       <cite>Joe · Dec 9, 2026</cite>
     </blockquote>
-    <p>The final rev C was sent to the printer at about 9:14 PM PT on Dec 9, 2026. White filament loaded from slot 2; layer 1 was printing at about 9:28 PM. Estimated finish about 12:16 AM PT on Dec 10, with the red swap around the two-hour mark.</p>
-    <aside class="coming-soon" aria-label="Pending detail">
-      <p>Coming soon</p>
-      <!-- TODO: confirm the final print outcome: did it finish cleanly, and did the color change at layer 114 look right? The files only record the start. -->
-    </aside>
+    <p>The final rev C was sent to the printer at about 9:14 PM PT on Dec 9, 2026. White filament loaded from slot 2 first, and layer 1 was printing at about 9:28 PM. The estimated finish was about 12:16 AM PT on Dec 10, with the red swap at around the two-hour mark. The print was completed, and Joe’s photos show the finished, assembled rev C build with the red crank.</p>
   </section>
 
   <section class="section" id="by-the-numbers" aria-labelledby="numbers-heading">
@@ -275,7 +270,7 @@
         </tbody>
       </table>
     </div>
-    <p class="footnote">Story draft from project files and Joe’s messages, written by Gizmo. Interactive mesh and STEP on this page match rev&nbsp;C.</p>
+    <p class="footnote">Facts come from the project files, Joe’s messages, and Joe’s answers. Written for Joe by Gizmo. Interactive mesh and STEP on this page match rev&nbsp;C.</p>
   </section>
 
   <section class="section" id="photos" aria-labelledby="gallery-heading">

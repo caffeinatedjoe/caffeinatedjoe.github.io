@@ -92,10 +92,12 @@
         mv.setAttribute("shadow-intensity", "0.9");
         mv.setAttribute("environment-image", "neutral");
         mv.setAttribute("exposure", "1");
-        mv.setAttribute("camera-orbit", "35deg 72deg 0.2m");
-        mv.setAttribute("min-camera-orbit", "auto auto 0.1m");
-        mv.setAttribute("max-camera-orbit", "auto auto 0.32m");
-        mv.setAttribute("field-of-view", "28deg");
+        /* Rev C GLB: ~Ø0.1 × 0.0784 m, base at y=0, centered on origin. */
+        mv.setAttribute("camera-target", "0m 0.039m 0m");
+        mv.setAttribute("camera-orbit", "32deg 52deg 0.34m");
+        mv.setAttribute("min-camera-orbit", "auto 22deg 0.22m");
+        mv.setAttribute("max-camera-orbit", "auto 78deg 0.55m");
+        mv.setAttribute("field-of-view", "36deg");
         mv.setAttribute("interaction-prompt", "none");
         mv.setAttribute(
           "aria-label",
@@ -106,6 +108,14 @@
         });
         slot.appendChild(mv);
         mv.addEventListener("load", function () {
+          mv.cameraTarget = "0m 0.039m 0m";
+          mv.cameraOrbit = "32deg 52deg 0.34m";
+          mv.fieldOfView = "36deg";
+          mv.minCameraOrbit = "auto 22deg 0.22m";
+          mv.maxCameraOrbit = "auto 78deg 0.55m";
+          if (typeof mv.jumpCameraToGoal === "function") {
+            mv.jumpCameraToGoal(0);
+          }
           mv.setAttribute("data-ready", "true");
         });
       })
