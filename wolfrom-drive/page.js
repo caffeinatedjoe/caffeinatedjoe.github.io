@@ -2,54 +2,54 @@
   "use strict";
 
   var MODEL_SRC = "assets/wolfrom-drive.glb";
+  var POSTER_SRC = "assets/wolfrom-drive-glb-preview.png";
   var MODEL_VIEWER_CDN =
     "https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js";
 
   /** @type {Array<{src: string, alt: string, caption: string}>} */
   var GALLERY = [
     {
-      src: "assets/photos/placeholder-01.jpg",
-      alt: "TODO: Photo 1 alt text for Wolfrom Drive build",
-      caption: "TODO: Caption for photo 1 (lorem placeholder).",
+      src: "assets/photos/01-gears-printing-early.jpg",
+      alt: "Bambu Lab 3D printer printing white planetary gears and a crescent gear on a black textured bed",
+      caption: "The gear set taking shape on the printer bed.",
     },
     {
-      src: "assets/photos/placeholder-02.jpg",
-      alt: "TODO: Photo 2 alt text for Wolfrom Drive build",
-      caption: "TODO: Caption for photo 2 (lorem placeholder).",
+      src: "assets/photos/02-gears-printing-ring.jpg",
+      alt: "White 3D-printed gears on a printer bed surrounded by the completed outline of a ring gear",
+      caption: "A few layers later, the ring gear outline appears.",
     },
     {
-      src: "assets/photos/placeholder-03.jpg",
-      alt: "TODO: Photo 3 alt text for Wolfrom Drive build",
-      caption: "TODO: Caption for photo 3 (lorem placeholder).",
+      src: "assets/photos/03-assembled-on-printer-bed.jpg",
+      alt: "Assembled white 3D-printed Wolfrom drive with a red crank handle, sitting on the printer bed",
+      caption: "Assembled on the printer: the red crank handle drives the center gear.",
     },
     {
-      src: "assets/photos/placeholder-04.jpg",
-      alt: "TODO: Photo 4 alt text for Wolfrom Drive build",
-      caption: "TODO: Caption for photo 4 (lorem placeholder).",
+      src: "assets/photos/04-handle-closeup.jpg",
+      alt: "Close-up of the red crank handle and meshing white planet gears inside the ring of the 3D-printed drive",
+      caption: "Close-up of the handle, the part that went through the most revisions.",
     },
     {
-      src: "assets/photos/placeholder-05.jpg",
-      alt: "TODO: Photo 5 alt text for Wolfrom Drive build",
-      caption: "TODO: Caption for photo 5 (lorem placeholder).",
-    },
-    {
-      src: "assets/photos/placeholder-06.jpg",
-      alt: "TODO: Photo 6 alt text for Wolfrom Drive build",
-      caption: "TODO: Caption for photo 6 (lorem placeholder).",
+      src: "assets/photos/05-final-build-on-table.jpg",
+      alt: "Finished white and red 3D-printed Wolfrom drive gear set with a red crank handle on a white table",
+      caption: "The finished Wolfrom drive.",
     },
   ];
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
-      if (document.querySelector('script[src="' + src + '"]')) {
+      if (customElements.get("model-viewer")) {
         resolve();
+        return;
+      }
+      if (document.querySelector('script[src="' + src + '"]')) {
+        customElements.whenDefined("model-viewer").then(resolve).catch(reject);
         return;
       }
       var s = document.createElement("script");
       s.type = "module";
       s.src = src;
       s.onload = function () {
-        resolve();
+        customElements.whenDefined("model-viewer").then(resolve).catch(reject);
       };
       s.onerror = function () {
         reject(new Error("Failed to load " + src));
@@ -72,35 +72,48 @@
         slot.dataset.loaded = "true";
         bootViewer(slot);
       },
-      { rootMargin: "120px 0px", threshold: 0.01 }
+      { rootMargin: "160px 0px", threshold: 0.01 }
     );
     observer.observe(slot);
   }
 
   function bootViewer(slot) {
-    var fallback = slot.querySelector(".viewer-fallback");
     loadScript(MODEL_VIEWER_CDN)
       .then(function () {
         var mv = document.createElement("model-viewer");
         mv.setAttribute("src", MODEL_SRC);
-        mv.setAttribute("alt", "TODO: 3D model of the Wolfrom Drive assembly (placeholder box)");
+        mv.setAttribute("poster", POSTER_SRC);
+        mv.setAttribute(
+          "alt",
+          "3D model of the Wolfrom drive assembly: white gears and ring with a red crank, matching the printed colors"
+        );
         mv.setAttribute("camera-controls", "");
         mv.setAttribute("touch-action", "pan-y");
-        mv.setAttribute("shadow-intensity", "0.85");
+        mv.setAttribute("shadow-intensity", "0.9");
         mv.setAttribute("environment-image", "neutral");
-        mv.setAttribute("exposure", "1.05");
-        mv.setAttribute("loading", "lazy");
+        mv.setAttribute("exposure", "1");
+        mv.setAttribute("camera-orbit", "35deg 72deg 0.2m");
+        mv.setAttribute("min-camera-orbit", "auto auto 0.1m");
+        mv.setAttribute("max-camera-orbit", "auto auto 0.32m");
+        mv.setAttribute("field-of-view", "28deg");
+        mv.setAttribute("interaction-prompt", "none");
         mv.setAttribute(
           "aria-label",
-          "Interactive 3D view of the Wolfrom Drive assembly. Drag to rotate, pinch or scroll to zoom."
+          "Interactive 3D view of the Wolfrom drive assembly. Drag to rotate, pinch or scroll to zoom."
         );
-        if (fallback) fallback.remove();
+        slot.querySelectorAll(".viewer-fallback, .viewer-fallback-label").forEach(function (el) {
+          el.remove();
+        });
         slot.appendChild(mv);
+        mv.addEventListener("load", function () {
+          mv.setAttribute("data-ready", "true");
+        });
       })
       .catch(function () {
-        if (fallback) {
-          fallback.textContent =
-            "TODO: 3D viewer could not load. Check network or replace placeholder GLB.";
+        var label = slot.querySelector(".viewer-fallback-label");
+        if (label) {
+          label.classList.remove("sr-only");
+          label.textContent = "3D viewer could not load. Try refreshing the page.";
         }
       });
   }
@@ -119,8 +132,8 @@
       var img = document.createElement("img");
       img.src = item.src;
       img.alt = item.alt;
-      img.width = 800;
-      img.height = 600;
+      img.width = 1200;
+      img.height = 900;
       img.loading = "lazy";
       img.decoding = "async";
 

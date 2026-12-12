@@ -1,9 +1,0 @@
-ISO-10303-21;
-HEADER;
-FILE_DESCRIPTION(('TODO: Replace with real Wolfrom Drive STEP export.'),'2;1');
-FILE_NAME('wolfrom-drive-placeholder.step','2026-01-01',('Joe Coffey'),(''),
-  'Placeholder','Placeholder','');
-ENDSEC;
-DATA;
-ENDSEC;
-END-ISO-10303-21;
