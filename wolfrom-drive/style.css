@@ -11,7 +11,6 @@
   --line: rgba(36, 31, 27, 0.12);
   --gold: var(--accent);
   --pad: 0.85rem;
-  --wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a06c42'/%3E%3Cstop offset='46%25' stop-color='%23865532'/%3E%3Cstop offset='100%25' stop-color='%236b4128'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='160' fill='url(%23w)'/%3E%3Cg fill='none' stroke='%233a2416' stroke-opacity='0.32' stroke-width='1.5'%3E%3Cpath d='M-4 20 C 40 14, 90 30, 244 16'/%3E%3Cpath d='M-4 44 C 60 38, 120 58, 244 42'/%3E%3Cpath d='M-4 76 C 50 68, 130 90, 244 72'/%3E%3Cpath d='M-4 106 C 70 98, 140 120, 244 102'/%3E%3Cpath d='M-4 134 C 40 128, 100 148, 244 130'/%3E%3C/g%3E%3Cg fill='none' stroke='%23efd0a4' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M-4 26 C 40 20, 90 36, 244 22'/%3E%3Cpath d='M-4 82 C 50 74, 130 96, 244 78'/%3E%3Cpath d='M-4 112 C 70 104, 140 126, 244 108'/%3E%3C/g%3E%3Cellipse cx='168' cy='58' rx='16' ry='9' fill='%234a2c18' opacity='0.38'/%3E%3Cellipse cx='168' cy='58' rx='8' ry='4.5' fill='none' stroke='%23261610' stroke-opacity='0.55'/%3E%3Cellipse cx='42' cy='118' rx='12' ry='6' fill='%23c48a58' opacity='0.16'/%3E%3C/svg%3E");
   --content-max: 42rem;
   --wide-max: 52rem;
 }
@@ -88,17 +87,6 @@ a:hover {
   max-width: var(--wide-max);
 }
 
-.eyebrow {
-  margin: 0 0 0.7rem;
-  color: var(--accent);
-  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
 .kicker {
   margin: 0;
   color: var(--ink);
@@ -116,78 +104,6 @@ a:hover {
   font-size: 1.125rem;
   letter-spacing: -0.011em;
   line-height: 1.65;
-}
-
-.prose-tools {
-  max-width: var(--content-max);
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.prose-tools li {
-  padding: 0.35rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.prose-tools li:last-child {
-  border-bottom: none;
-}
-
-.prose-tools strong {
-  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  font-weight: 600;
-}
-
-.data-table-wrap {
-  max-width: var(--wide-max);
-  margin: 1.25rem 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.data-table {
-  width: 100%;
-  min-width: 280px;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-.data-table th,
-.data-table td {
-  padding: 0.55rem 0.65rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-
-.data-table th {
-  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--meta);
-}
-
-.coming-soon {
-  max-width: var(--content-max);
-  margin: 1rem 0 1.25rem;
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  border: 1px dashed rgba(124, 62, 40, 0.35);
-  background: rgba(124, 62, 40, 0.05);
-  color: var(--muted);
-  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.coming-soon p {
-  margin: 0;
-  max-width: none;
 }
 
 .handle-strip {
@@ -237,24 +153,6 @@ a:hover {
   color: var(--muted);
 }
 
-.section ul:not(.tool-list):not(.prose-tools) {
-  max-width: var(--content-max);
-  margin: 0 0 1rem;
-  padding-left: 1.25rem;
-}
-
-.section li {
-  margin-bottom: 0.35rem;
-}
-
-.footnote {
-  max-width: var(--content-max);
-  margin-top: 2rem;
-  color: var(--meta);
-  font-size: 0.92rem;
-  font-style: italic;
-}
-
 .article {
   max-width: var(--wide-max);
 }
@@ -274,14 +172,6 @@ a:hover {
   line-height: 1.15;
 }
 
-.section h3 {
-  margin: 1.6rem 0 0.65rem;
-  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
-}
-
 .section p {
   max-width: var(--content-max);
   margin: 0 0 1rem;
@@ -289,11 +179,6 @@ a:hover {
 
 .section p:last-child {
   margin-bottom: 0;
-}
-
-.todo {
-  color: var(--muted);
-  font-style: italic;
 }
 
 .viewer-panel {
@@ -318,8 +203,8 @@ a:hover {
   gap: 0.75rem;
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--line);
-  background: var(--wood);
-  color: #f5e8d4;
+  background: var(--accent);
+  color: #f8efe3;
   font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
@@ -432,48 +317,10 @@ a:hover {
   line-height: 1.55;
 }
 
-.pull-quote cite {
-  display: block;
-  margin-top: 0.65rem;
-  color: var(--meta);
-  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 0.75rem;
-  font-style: normal;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.tool-list {
-  max-width: var(--content-max);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tool-list li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.75rem;
-  align-items: baseline;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.tool-list li:first-child {
-  padding-top: 0.25rem;
-}
-
-.tool-list strong {
-  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  font-weight: 600;
-  min-width: 7rem;
-}
-
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
   margin: 1.25rem 0 0;
   max-width: var(--wide-max);
 }
@@ -511,8 +358,7 @@ a:hover {
 .gallery img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
   background: var(--sand);
 }
 
@@ -534,12 +380,17 @@ a:hover {
   background: #1a1410;
 }
 
-.rotation-wrap video,
-.rotation-wrap img {
+.rotation-wrap video {
   display: block;
   width: 100%;
   height: auto;
   vertical-align: middle;
+}
+
+.rotation-still {
+  display: none;
+  width: 100%;
+  height: auto;
 }
 
 .lightbox {
@@ -641,5 +492,9 @@ a:hover {
 
   .rotation-wrap video {
     display: none;
+  }
+
+  .rotation-still {
+    display: block;
   }
 }

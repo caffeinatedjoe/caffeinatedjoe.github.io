@@ -6,32 +6,42 @@
   var MODEL_VIEWER_CDN =
     "https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js";
 
-  /** @type {Array<{src: string, alt: string, caption: string}>} */
+  /** @type {Array<{src: string, alt: string, caption: string, width: number, height: number}>} */
   var GALLERY = [
     {
       src: "assets/photos/01-gears-printing-early.jpg",
       alt: "Bambu Lab 3D printer printing white planetary gears and a crescent gear on a black textured bed",
       caption: "The gear set taking shape on the printer bed.",
+      width: 1600,
+      height: 1200,
     },
     {
       src: "assets/photos/02-gears-printing-ring.jpg",
       alt: "White 3D-printed gears on a printer bed surrounded by the completed outline of a ring gear",
       caption: "A few layers later, the ring gear outline appears.",
+      width: 1600,
+      height: 1200,
     },
     {
       src: "assets/photos/03-assembled-on-printer-bed.jpg",
       alt: "Assembled white 3D-printed Wolfrom drive with a red crank handle, sitting on the printer bed",
       caption: "Assembled on the printer: the red crank handle drives the center gear.",
+      width: 1200,
+      height: 1600,
     },
     {
       src: "assets/photos/04-handle-closeup.jpg",
       alt: "Close-up of the red crank handle and meshing white planet gears inside the ring of the 3D-printed drive",
       caption: "Close-up of the handle, the part that went through the most revisions.",
+      width: 1200,
+      height: 1600,
     },
     {
       src: "assets/photos/05-final-build-on-table.jpg",
       alt: "Finished white and red 3D-printed Wolfrom drive gear set with a red crank handle on a white table",
       caption: "The finished Wolfrom drive.",
+      width: 1200,
+      height: 1600,
     },
   ];
 
@@ -142,8 +152,8 @@
       var img = document.createElement("img");
       img.src = item.src;
       img.alt = item.alt;
-      img.width = 1200;
-      img.height = 900;
+      img.width = item.width;
+      img.height = item.height;
       img.loading = "lazy";
       img.decoding = "async";
 
@@ -221,30 +231,7 @@
     });
   }
 
-  function initRotation() {
-    var video = document.getElementById("rotation-video");
-    var gif = document.getElementById("rotation-gif");
-    if (!video || !gif) return;
-
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      video.style.display = "none";
-      gif.hidden = false;
-      return;
-    }
-
-    video.addEventListener("error", function () {
-      video.style.display = "none";
-      gif.hidden = false;
-    });
-
-    video.addEventListener("loadeddata", function () {
-      gif.hidden = true;
-    });
-  }
-
   renderGallery();
   initViewer();
   initLightbox();
-  initRotation();
 })();
