@@ -4,41 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3eee6">
-<meta name="description" content="How Joe Coffey designed and 3D-printed a print-in-place Wolfrom drive with Gizmo, a CAD bot in Grok Bot, using SolidCraft and a Bambu Lab P1S.">
+<meta name="description" content="How I designed and 3D-printed a Wolfrom drive by describing it to an AI.">
 <title>Wolfrom Drive · Joe Coffey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,460&family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,460&family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,460&family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="page">
 <nav class="site-nav" aria-label="Site">
   <a href="../">joecoffey.me</a>
-  <span aria-hidden="true"> · </span>
-  <a href="../alternate/">Books I’ve read</a>
 </nav>
 
 <header class="mast">
-  <p class="eyebrow">Joe Coffey · 3D printing</p>
   <h1 class="kicker">Designing a Wolfrom drive with AI</h1>
-  <p class="dek">Joe Coffey wanted a 3D-printed Wolfrom drive: a gear-reduction toy with a hand crank, a 50:1 ratio, and no assembly after printing. He didn’t draw it in a CAD program. He worked with <strong>Gizmo</strong>, a CAD bot inside <strong>Grok Bot</strong>, using the open-source parametric CAD program <strong>SolidCraft</strong>.</p>
+  <p class="dek">I wanted a 3D-printed Wolfrom drive, a hand-cranked gear toy that prints in one piece. I didn't open a CAD program. I described it to an AI and reviewed what it built.</p>
 </header>
 
 <article class="article">
-  <section class="section" id="short-version" aria-labelledby="short-heading">
-    <h2 id="short-heading">The short version</h2>
-    <p>Gizmo wrote the gear math, built the model, measured it, and showed screenshots to review. Joe gave feedback in plain English. When the design was ready, Gizmo sliced it with the Bambu Studio command-line tool and sent it over the home network to a Bambu Lab P1S with an AMS for the color change.</p>
-    <ul class="prose-tools">
-      <li><strong>Grok Bot</strong> — AI assistant platform; Gizmo is Joe’s CAD, slicing, and printing bot.</li>
-      <li><strong>SolidCraft 0.50.0</strong> — free, open-source parametric CAD, driven through a connector.</li>
-      <li><strong>Bambu Studio CLI 02.09.02.65</strong> — headless slicer on the same box.</li>
-      <li><strong>Bambu Lab P1S + AMS</strong> — PLA, 0.4&nbsp;mm nozzle, 0.20&nbsp;mm layers.</li>
-    </ul>
+  <section class="section" id="setup" aria-labelledby="setup-heading">
+    <h2 id="setup-heading">The setup</h2>
+    <p>I used Grok Bot, an AI assistant, with SolidCraft, an open-source CAD program it controls through an MCP connector. I set up a bot just for CAD work and named it Gizmo.</p>
+  </section>
 
+  <section class="section" id="first-draft" aria-labelledby="first-draft-heading">
+    <h2 id="first-draft-heading">The first draft</h2>
+    <p>This was my whole first prompt:</p>
+    <blockquote class="pull-quote">
+      <p>"Please design a wolfram drive demo toy that is print in place and shows off how it works. Use herringbone gears and shoot for a 50:1 ratio. Make it hand crank able with some clear indicator of rotation on the output."</p>
+    </blockquote>
+    <p>About half an hour later Gizmo had a model. It did the gear math, built the parts, checked that nothing collided, and sent me screenshots. The ratio came out at exactly 50:1.</p>
+    <p>Then I had it check the clearances:</p>
+    <blockquote class="pull-quote">
+      <p>"I want you to review what people recommend as best practice for this printer for clearances"</p>
+    </blockquote>
+    <p>It adjusted the gaps between moving parts so they wouldn't fuse together during the print.</p>
+  </section>
+
+  <section class="section" id="fixing-handle" aria-labelledby="fixing-handle-heading">
+    <h2 id="fixing-handle-heading">Fixing the handle</h2>
+    <p>The crank took the most work. In the first version the round shaft ran straight into a flat bar with a hard corner. It worked, but it looked like two parts jammed together. So I asked for this:</p>
+    <blockquote class="pull-quote">
+      <p>"I would like a test which is a revision to the wolfrom toy where the transition to the angled crank arm I'd smoothed out, like lofted sections."</p>
+    </blockquote>
+    <p>The first loft was smoother, but it had a bulb where the shaft turned into the arm. Gizmo fixed the top end on its own, and the bulb was still there. So I got more specific:</p>
+    <blockquote class="pull-quote">
+      <p>"Please get rid of the weird bulge and make the transitions across both top and bottom much smoother like automotive level looking good"</p>
+    </blockquote>
+    <p>Gizmo rebuilt the whole crank as one continuous shape, and it still prints without supports.</p>
+
+    <div class="handle-strip" aria-label="Handle revision stages">
+      <figure>
+        <img src="assets/cad/handle-rev-1-revB-sharp-joint.png" width="512" height="512" alt="First version crank: round shaft meets a flat angled bar with a hard corner" loading="lazy" decoding="async">
+        <figcaption>The first version</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cad/handle-rev-2-loft-draft1-bulge.png" width="512" height="512" alt="First loft: smooth tube with a bulb at the shaft-to-arm transition" loading="lazy" decoding="async">
+        <figcaption>First loft</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cad/handle-rev-3-loft-draft2.png" width="512" height="512" alt="Second loft: top flares into the knob; lower bulb remains" loading="lazy" decoding="async">
+        <figcaption>Second loft</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cad/handle-rev-4-revC-final.png" width="512" height="512" alt="Final crank: one continuous curve from shaft to knob" loading="lazy" decoding="async">
+        <figcaption>Final</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="printing" aria-labelledby="printing-heading">
+    <h2 id="printing-heading">Printing it</h2>
+    <p>My printer is a Bambu Lab P1S with an AMS for color changes. I turned on LAN mode so Gizmo could send jobs over my home network. It sliced the model with white for the base and gears and red for the crank, printed a small test tag first, and waited for me to say go. About three hours later it was done.</p>
+    <figure class="rotation-wrap">
+      <video id="rotation-video" autoplay loop muted playsinline poster="assets/photos/05-final-build-on-table.jpg" width="540" height="960" aria-label="A hand turns the red crank as the Wolfrom drive gears rotate">
+        <source src="assets/rotation.mp4" type="video/mp4">
+      </video>
+      <img class="rotation-still" src="assets/photos/05-final-build-on-table.jpg" width="1200" height="1600" alt="Finished white and red 3D-printed Wolfrom drive on a table" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <section class="section" id="photos" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Photos</h2>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <section class="section" id="try-it" aria-labelledby="try-heading">
+    <h2 id="try-heading">Try it yourself</h2>
+    <p>Spin the model around, or download the STEP file and print your own.</p>
     <div class="viewer-panel" aria-labelledby="viewer-title">
       <div class="viewer-panel__head">
-        <p id="viewer-title">Rev&nbsp;C assembly · 3D view</p>
+        <p id="viewer-title">3D view</p>
         <div class="viewer-panel__actions">
           <a class="btn" href="assets/wolfrom-drive-step.zip" download="wolfrom-drive-step.zip">Download STEP (11.3&nbsp;MB zip)</a>
         </div>
@@ -49,245 +107,6 @@
       </div>
       <p class="viewer-hint">Drag to rotate · scroll or pinch to zoom · white and red match the AMS print</p>
     </div>
-  </section>
-
-  <section class="section" id="installing-solidcraft" aria-labelledby="install-heading">
-    <h2 id="install-heading">Installing SolidCraft</h2>
-    <p>On the evening of Nov 29, 2026, Joe pointed his assistant at a website:</p>
-    <blockquote class="pull-quote">
-      <p>“Check out solidcraft.io”</p>
-      <cite>Joe · Nov 29, 2026, 9:20 PM PT</cite>
-    </blockquote>
-    <p>By 9:25 PM another Grok Bot helper had installed it on Joe’s Linux box:</p>
-    <ul>
-      <li>SolidCraft <strong>0.50.0</strong>, stable release (not a release candidate), from the official Linux tarball.</li>
-      <li>The download’s SHA-256 was checked against the release’s published checksums.</li>
-      <li>It runs headless (no window) and speaks MCP over stdio.</li>
-      <li>A smoke test passed: build a 100 × 60 × 24&nbsp;mm box with its height tied to a named parameter, measure it (144,000&nbsp;mm³), change the parameter to 32&nbsp;mm, and the model rebuilt to 192,000&nbsp;mm³. It then exported STEP, STL, and a PNG preview.</li>
-      <li>File access is sandboxed: the AI can only write inside one designs folder.</li>
-    </ul>
-    <p>Joe approved connecting it as a tool:</p>
-    <blockquote class="pull-quote">
-      <p>“Yes, add the SolidCraft connector”</p>
-      <cite>Joe · Nov 29, 2026</cite>
-    </blockquote>
-    <p>Then he asked for a dedicated CAD bot. His answers, verbatim:</p>
-    <blockquote class="pull-quote">
-      <p>What’s it mainly for? “3D-printable parts”<br>
-      Where should finished files go? “Google Drive folder”<br>
-      “I’ll talk directly to cad bot since there will be design reviews”<br>
-      Voice? “Precise machinist”<br>
-      Name? “Gizmo”</p>
-      <cite>Joe · Nov 29, 2026 (CAD-bot setup)</cite>
-    </blockquote>
-    <p>That is where Gizmo came from. Its ground rules: design for FDM printing (flat face on the bed, overhangs at 45° or less, walls of at least 1.2&nbsp;mm, 0.2 to 0.4&nbsp;mm clearance for moving parts), name the key dimensions as parameters, measure and screenshot everything before showing it, and wait for Joe’s decision at each review.</p>
-  </section>
-
-  <section class="section" id="first-design" aria-labelledby="first-design-heading">
-    <h2 id="first-design-heading">The first design</h2>
-    <blockquote class="pull-quote">
-      <p>“Please design a wolfram drive demo toy that is print in place and shows off how it works. Use herringbone gears and shoot for a 50:1 ratio. Make it hand crank able with some clear indicator of rotation on the output.”</p>
-      <cite>Joe · Dec 7, 2026, 9:01 PM PT</cite>
-    </blockquote>
-    <p>Rev A was built and checked by 9:37 PM PT the same night: a 50.000:1 ratio, sun 12, stepped planets 15/13, ring A 42, ring B 40, module 1.75&nbsp;mm.</p>
-    <p>What Gizmo built (rev A, Dec 7, 2026) is a <strong>print-in-place Wolfrom drive</strong>: it prints as one assembly, and the parts turn freely once you break the thin bridged layers loose with a firm twist of the knob.</p>
-    <p>How it works: a Wolfrom drive is a compound planetary gear set. The input sun gear (with the crank) drives three stepped planets that float with no carrier, held in place only by the herringbone teeth meshing. Ring A is fixed to the base. Ring B is the output dial.</p>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead><tr><th scope="col">Part</th><th scope="col">Teeth</th></tr></thead>
-        <tbody>
-          <tr><td>Sun</td><td>12</td></tr>
-          <tr><td>Planet, stage A / stage B</td><td>15 / 13</td></tr>
-          <tr><td>Ring A (fixed) / Ring B (output)</td><td>42 / 40</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>The ratio works out exactly: (1 + 42/12) ÷ (1 − 42·13 / (15·40)) = 4.5 ÷ 0.09 = <strong>50.000 : 1</strong>. One full turn of the crank moves the dial 7.2°.</p>
-    <p>Gizmo generated the tooth profiles with Python (involute teeth at module 1.75&nbsp;mm, 25° pressure angle, 30° herringbone twist) and fed SolidCraft the resulting commands. It also checked that three identical planets could be placed evenly and that the gear teeth line up, with no undercut. The parts come out as 7 solid bodies: the sun with its crank, three planets, ring A with the base, ring B with the dial, and a spinning knob.</p>
-    <p>Rev A measured <strong>Ø100 × 77.8&nbsp;mm</strong> with 0 interferences. The smallest 3D gap between meshing parts was about 0.32&nbsp;mm.</p>
-  </section>
-
-  <section class="section" id="revisions" aria-labelledby="revisions-heading">
-    <h2 id="revisions-heading">Revisions</h2>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">What changed</th></tr></thead>
-        <tbody>
-          <tr><td>A</td><td>Dec 7, 2026</td><td>First review build: 50:1 drive, angled crank, spinning knob, dial with 24 ticks and an arrow.</td></tr>
-          <tr><td>B</td><td>Dec 8, 2026</td><td>Print-tolerance pass. Exported as STEP + 3MF.</td></tr>
-          <tr><td>C</td><td>Dec 9, 2026</td><td>Crank rebuilt as one smooth loft. Gears unchanged from B. Exported, sliced, and printed.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Rev A to rev B: tolerances</h3>
-    <p>On the morning of Dec 8, Joe asked Gizmo to look at what was recommended for the printer:</p>
-    <blockquote class="pull-quote">
-      <p>“I want you to review what people recommend as best practice for this printer for clearances”</p>
-      <cite>Joe · Dec 8, 2026, 9:08 AM PT</cite>
-    </blockquote>
-    <p>Print-in-place parts only work if the gaps are right, so rev B tuned them:</p>
-    <ul>
-      <li>Axial gaps over flat faces went from 0.4&nbsp;mm to <strong>0.6&nbsp;mm</strong> (three layers at 0.20&nbsp;mm instead of two), so bridged layers are less likely to fuse.</li>
-      <li>Tooth thinning went from 0.40 to 0.31&nbsp;mm, tightening measured gear gaps from about 0.32&nbsp;mm to about <strong>0.25&nbsp;mm</strong>.</li>
-      <li>Ring-to-ring and knob-to-pin gaps went from 0.40 to <strong>0.35&nbsp;mm</strong> (knob gap 0.373 → 0.323&nbsp;mm).</li>
-      <li>The dial ticks went from 0.6 to 0.8&nbsp;mm tall so they print as a separate color.</li>
-    </ul>
-    <p>The rev B clearances, including the roughly 0.25&nbsp;mm gear gap, were Gizmo’s own design choice, based on its review of the recommended clearance practices for the printer. Gizmo also modeled a clearance test coupon with flank clearances of 0.15 to 0.30&nbsp;mm per side, but it was never printed.</p>
-
-    <h3 id="handle-revision">The crank: what was wrong and how it changed</h3>
-    <p>This is the part that took the most iterations.</p>
-    <p><strong>Rev A and B crank (the baseline).</strong> A round shaft (radius 7&nbsp;mm) rose from the sun gear, then met a straight arm that climbed at 45° out to a <strong>28&nbsp;mm</strong> crank radius. The arm was 8&nbsp;mm wide and 8&nbsp;mm thick, and the 45° underside meant it printed without supports in mid-air above the dial. A pin with a 45° cone cap held a spinning knob (Ø14 × 14&nbsp;mm) with a 0.323&nbsp;mm gap.</p>
-    <p><strong>What was wrong.</strong> The round shaft met the rectangular arm in a sharp, abrupt joint. It worked, but it looked like two different parts jammed together.</p>
-    <p>On the evening of Dec 8, Joe started the smooth-loft handle revision:</p>
-    <blockquote class="pull-quote">
-      <p>“I would like a test which is a revision to the wolfrom toy where the transition to the angled crank arm I’d smoothed out, like lofted sections.”</p>
-      <cite>Joe · Dec 8, 2026, 9:27 PM PT</cite>
-    </blockquote>
-    <p><strong>Rev C goal.</strong> Replace the joint with one flowing shape, while keeping every printing rule intact:</p>
-    <ul>
-      <li>The crank radius stays 28&nbsp;mm, the arm stays at 45°, and the knob sleeve and its gap to the pin stay as they were.</li>
-      <li>Nothing may overhang more than 45° from vertical.</li>
-      <li>Nothing may bulge out from the shaft below Z = 24.2&nbsp;mm, which is just above the dial.</li>
-      <li>Minimum wall 1.2&nbsp;mm.</li>
-    </ul>
-    <p>The tool for this is a <strong>loft</strong>: SolidCraft blends a series of cross-sections into one smooth solid. The renders below show the crank at each stage.</p>
-
-    <div class="handle-strip" aria-label="Handle revision stages">
-      <figure>
-        <img src="assets/cad/handle-rev-1-revB-sharp-joint.png" width="512" height="512" alt="Rev B crank: round shaft meets a flat angled bar with a hard corner" loading="lazy" decoding="async">
-        <figcaption><strong>Rev B</strong> — Round shaft, then a flat angled bar with a hard corner.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/cad/handle-rev-2-loft-draft1-bulge.png" width="512" height="512" alt="Loft draft 1: smooth tube with a bulb at the shaft-to-arm transition" loading="lazy" decoding="async">
-        <figcaption><strong>Loft draft 1</strong> — Smooth tube, but a bulb swells at the joint; top meets the knob abruptly.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/cad/handle-rev-3-loft-draft2.png" width="512" height="512" alt="Loft draft 2: top flares into the knob; lower bulb remains" loading="lazy" decoding="async">
-        <figcaption><strong>Loft draft 2</strong> — Top flares into the knob; the bulb at the bottom is still there.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/cad/handle-rev-4-revC-final.png" width="512" height="512" alt="Rev C final crank: one continuous S-curve from shaft to knob" loading="lazy" decoding="async">
-        <figcaption><strong>Rev C (final)</strong> — One continuous S-curve from shaft to knob.</figcaption>
-      </figure>
-    </div>
-
-    <p>Both loft drafts were built on the evening of Dec 8, 2026. Going from draft 1 to draft 2 was Gizmo’s own iteration: it fixed the top end, where the arm ended in a square cut with a visible step and lip against the knob boss, and left the lower bend as it was. There was no feedback from Joe between those two drafts.</p>
-
-    <p>The next day, Joe reviewed the result and called out the bulge:</p>
-    <blockquote class="pull-quote">
-      <p>“Please get rid of the weird bulge and make the transitions across both top and bottom much smoother like automotive level looking good”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-    <p>Gizmo’s answer was to stop patching sections and recompute the whole crank as <strong>one continuous loft of 48 cross-sections</strong> from the shaft base (Z = 11.5&nbsp;mm) up to the top of the knob boss (Z = 61.2&nbsp;mm). The separate shaft cylinder, pin cone, and radius-7 band from rev B went away.</p>
-    <ul>
-      <li><strong>Bottom blend:</strong> radius-10&nbsp;mm concave fillet on the underside and radius-20&nbsp;mm convex round on the top, easing the round shaft into the 45° arm.</li>
-      <li><strong>Top blend:</strong> radius-12&nbsp;mm concave on top and radius-4.8&nbsp;mm round underneath, easing the arm into the vertical knob boss.</li>
-      <li><strong>Smooth sizing:</strong> cross-section width runs ±7&nbsp;mm at the shaft, ±4&nbsp;mm along the arm, back to ±7&nbsp;mm at the knob; corner radius 6.95&nbsp;mm → 2.4&nbsp;mm → 6.95&nbsp;mm on a smootherstep curve.</li>
-    </ul>
-    <blockquote class="pull-quote">
-      <p>“save r5 as rev C, don't export yet”</p>
-      <cite>Joe · Dec 9, 2026 (review; <em>r5</em> is the fifth loft pass)</cite>
-    </blockquote>
-    <p>Measured on the final rev C crank: overhang lower surface max <strong>45.3°</strong>, upper max <strong>47.1°</strong> (slightly past the 45° target; only 1.38&nbsp;mm² of the upper surface is over 45.5°). Gear gap (smallest) <strong>0.2409&nbsp;mm</strong>. Knob gap <strong>0.350&nbsp;mm</strong> radial, 0.6&nbsp;mm vertical. 7 bodies, 0 interference. One trade-off: shaft is r 7.125&nbsp;mm below Z = 24.2 (0.125&nbsp;mm over nominal r 7); margin to planet tips is still about 3.4&nbsp;mm.</p>
-  </section>
-
-  <section class="section" id="slicing" aria-labelledby="slicing-heading">
-    <h2 id="slicing-heading">Slicing for the P1S with the AMS</h2>
-    <blockquote class="pull-quote">
-      <p>“do you have the ability to slice it in a way that is compatible with the bambu printer?”</p>
-      <cite>Joe · Dec 8, 2026, 12:05 PM PT</cite>
-    </blockquote>
-    <blockquote class="pull-quote">
-      <p>“I'd like to get back to the idea of how we can get you to be able to print to my bamboo labs P1 S the laptop is now accessible I think on that network. Investigate the situation and figure out how you can slice it with the multicolor using the detail details from the AMS. Let me know what colors I can pick for each and tell me what next steps are.”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-    <p>Gizmo read the AMS over the network and found white PLA Basic in slot 2 and red PLA Basic in slot 3. Joe made the color call:</p>
-    <blockquote class="pull-quote">
-      <p>“white base and gears, red accent”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-    <p>The color change happens at a single layer: everything up to Z = 22.6&nbsp;mm is white (base, rings, planets, gears) and everything above is red (dial ticks, arrow, crank, and knob). In the sliced file that’s layer 114 of 392.</p>
-    <p>Slice settings: Bambu Studio CLI, P1S 0.4&nbsp;mm nozzle, 0.20&nbsp;mm Standard profile, 3 walls, 15% gyroid infill, no supports, Textured PEI plate, Bambu PLA Basic in both colors, no brim.</p>
-    <p>The first rev C slice had a prime tower. Joe’s rule for multi-color prints:</p>
-    <blockquote class="pull-quote">
-      <p>“Reslice the tag without the tower. Make sure the color change layer starts printing the infill first so that it will smear there first, not affecting the visible portion.”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-    <p>The AMS purges through a chute, so the tower isn’t needed. Printing infill before walls on layer 114 only keeps white smear inside the part. Gizmo reordered the G-code of that layer, verified the move set was unchanged, and confirmed there were no tower features. Joe made it the standing default:</p>
-    <blockquote class="pull-quote">
-      <p>“And go ahead and update your instructions so that this is the default for how to slice and print”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-  </section>
-
-  <section class="section" id="printing" aria-labelledby="printing-heading">
-    <h2 id="printing-heading">Printing over the LAN</h2>
-    <p>The P1S accepts third-party print commands when <strong>LAN Only Mode</strong> and <strong>Developer Mode</strong> are on. Joe turned both on and supplied the printer’s access code (kept only on the laptop, not shown here). Gizmo talks to the printer from a Windows laptop on the same network using MQTT for status and commands and FTPS for upload. Safety rules: never start a print without Joe’s say-so; before any start, confirm idle, clear bed, and correct filament.</p>
-    <blockquote class="pull-quote">
-      <p>“Do not kick off the print yet I won't be there”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-    <blockquote class="pull-quote">
-      <p>“Once it’s done, I’m home so you can go ahead and send it to the printer and get it started”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-    <p>Gizmo printed a 20 × 20 × 4&nbsp;mm white and red test tag first to check AMS color mapping. The no-tower, infill-first tag took 10&nbsp;min 26&nbsp;s and used 1.66&nbsp;g (0.77&nbsp;g white, 0.89&nbsp;g red).</p>
-    <blockquote class="pull-quote">
-      <p>“Looks like everything is going smoothly can you go ahead and re-slice the actual part we want to print and I’ll tell you when it’s ready to print”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-    <blockquote class="pull-quote">
-      <p>“Once the other print is ready, the printer is clear and you can send it and kick off the next print”</p>
-      <cite>Joe · Dec 9, 2026</cite>
-    </blockquote>
-    <p>The final rev C was sent to the printer at about 9:14 PM PT on Dec 9, 2026. White filament loaded from slot 2 first, and layer 1 was printing at about 9:28 PM. The estimated finish was about 12:16 AM PT on Dec 10, with the red swap at around the two-hour mark. The print was completed, and Joe’s photos show the finished, assembled rev C build with the red crank.</p>
-  </section>
-
-  <section class="section" id="by-the-numbers" aria-labelledby="numbers-heading">
-    <h2 id="numbers-heading">By the numbers</h2>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <tbody>
-          <tr><th scope="row">Design revisions</th><td>3 (A Dec 7, B Dec 8, C Dec 9, 2026), plus a clearance-test coupon</td></tr>
-          <tr><th scope="row">Parts (solid bodies)</th><td>7: sun + crank, 3 planets, ring A + base, ring B + dial, knob</td></tr>
-          <tr><th scope="row">Teeth</th><td>12 sun, 15/13 planet, 42 fixed ring, 40 output ring</td></tr>
-          <tr><th scope="row">Ratio</th><td>50.000 : 1 (1 crank turn = 7.2° of dial)</td></tr>
-          <tr><th scope="row">Gear module / angles</th><td>1.75&nbsp;mm, 25° pressure angle, 30° herringbone</td></tr>
-          <tr><th scope="row">Overall size</th><td>Ø100 × 78.4&nbsp;mm</td></tr>
-          <tr><th scope="row">Total volume (rev C)</th><td>88,011.9&nbsp;mm³</td></tr>
-          <tr><th scope="row">Crank radius</th><td>28&nbsp;mm, arm at 45°</td></tr>
-          <tr><th scope="row">Crank loft</th><td>1 continuous loft, 48 cross-sections</td></tr>
-          <tr><th scope="row">Overhang (rev C crank)</th><td>45.3° lower, 47.1° upper (max)</td></tr>
-          <tr><th scope="row">Smallest gear gap</th><td>0.2409&nbsp;mm (rev C)</td></tr>
-          <tr><th scope="row">Knob gap</th><td>0.350&nbsp;mm radial</td></tr>
-          <tr><th scope="row">Mesh size of the 3MF</th><td>7 objects, ~2.54 million triangles</td></tr>
-          <tr><th scope="row">Layers</th><td>392 at 0.20&nbsp;mm (color change at layer 114, z 22.8&nbsp;mm)</td></tr>
-          <tr><th scope="row">Print time</th><td>2 h 54 m 56 s (with prime tower: 3 h 01 m 56 s)</td></tr>
-          <tr><th scope="row">Filament</th><td>67.80&nbsp;g: 62.86&nbsp;g white + 4.94&nbsp;g red</td></tr>
-          <tr><th scope="row">Settings</th><td>PLA, 0.4&nbsp;mm nozzle, 3 walls, 15% gyroid, no supports, no prime tower</td></tr>
-          <tr><th scope="row">Test print</th><td>20 × 20 × 4&nbsp;mm tag, 10 min 26 s, 1.66&nbsp;g</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="footnote">Facts come from the project files, Joe’s messages, and Joe’s answers. Written for Joe by Gizmo. Interactive mesh and STEP on this page match rev&nbsp;C.</p>
-  </section>
-
-  <section class="section" id="photos" aria-labelledby="gallery-heading">
-    <h2 id="gallery-heading">Photos</h2>
-    <p>From the build on the Bambu Lab P1S, Dec 9–12, 2026. Tap or click to enlarge.</p>
-    <div id="gallery" class="gallery"></div>
-  </section>
-
-  <section class="section" id="rotation" aria-labelledby="rotation-heading">
-    <h2 id="rotation-heading">Turn the crank</h2>
-    <p>Turn the crank and the Wolfrom drive does its thing — a 50:1 reduction you can feel in the dial.</p>
-    <figure class="rotation-wrap">
-      <video id="rotation-video" autoplay loop muted playsinline poster="assets/photos/05-final-build-on-table.jpg" width="540" height="960" aria-label="Animated view of a hand turning the red crank as the gears rotate">
-        <source src="assets/rotation.mp4" type="video/mp4">
-      </video>
-      <img id="rotation-gif" src="assets/rotation.gif" alt="Animated GIF of a hand turning the red crank of the 3D-printed Wolfrom drive as its gears rotate" width="480" height="854" hidden loading="lazy">
-    </figure>
   </section>
 </article>
 </div>
