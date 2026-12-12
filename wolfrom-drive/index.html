@@ -20,7 +20,7 @@
 
 <header class="mast">
   <h1 class="kicker">Designing a Wolfrom drive with AI</h1>
-  <p class="dek">I wanted a 3D-printed Wolfrom drive, a hand-cranked gear toy that prints in one piece. I didn't open a CAD program. I described it to an AI and reviewed what it built.</p>
+  <p class="dek">I wanted an excuse to test what AI can do with 3D modeling in CAD. I'd recently learned about the Wolfrom drive and thought it would be a fun first thing to try. All the software ran on Grok Bot's computer. I only ever talked to it from my phone.</p>
 </header>
 
 <article class="article">
@@ -36,6 +36,7 @@
       <p>"Please design a wolfram drive demo toy that is print in place and shows off how it works. Use herringbone gears and shoot for a 50:1 ratio. Make it hand crank able with some clear indicator of rotation on the output."</p>
     </blockquote>
     <p>About half an hour later Gizmo had a model. It did the gear math, built the parts, checked that nothing collided, and sent me screenshots. The ratio came out at exactly 50:1.</p>
+    <figure class="draft-figure"><img src="assets/cad/first-draft.png" alt="Gizmo's first rough render of the Wolfrom drive" loading="lazy" decoding="async"><figcaption>Gizmo's first draft</figcaption></figure>
     <p>Then I had it check the clearances:</p>
     <blockquote class="pull-quote">
       <p>"I want you to review what people recommend as best practice for this printer for clearances"</p>
@@ -57,19 +58,19 @@
 
     <div class="handle-strip" aria-label="Handle revision stages">
       <figure>
-        <img src="assets/cad/handle-rev-1-revB-sharp-joint.png" width="512" height="512" alt="First version crank: round shaft meets a flat angled bar with a hard corner" loading="lazy" decoding="async">
+        <img src="assets/cad/handle-rev-1-revB-sharp-joint.png" alt="First version crank: round shaft meets a flat angled bar with a hard corner" loading="lazy" decoding="async">
         <figcaption>The first version</figcaption>
       </figure>
       <figure>
-        <img src="assets/cad/handle-rev-2-loft-draft1-bulge.png" width="512" height="512" alt="First loft: smooth tube with a bulb at the shaft-to-arm transition" loading="lazy" decoding="async">
+        <img src="assets/cad/handle-rev-2-loft-draft1-bulge.png" alt="First loft: smooth tube with a bulb at the shaft-to-arm transition" loading="lazy" decoding="async">
         <figcaption>First loft</figcaption>
       </figure>
       <figure>
-        <img src="assets/cad/handle-rev-3-loft-draft2.png" width="512" height="512" alt="Second loft: top flares into the knob; lower bulb remains" loading="lazy" decoding="async">
+        <img src="assets/cad/handle-rev-3-loft-draft2.png" alt="Second loft: top flares into the knob; lower bulb remains" loading="lazy" decoding="async">
         <figcaption>Second loft</figcaption>
       </figure>
       <figure>
-        <img src="assets/cad/handle-rev-4-revC-final.png" width="512" height="512" alt="Final crank: one continuous curve from shaft to knob" loading="lazy" decoding="async">
+        <img src="assets/cad/handle-rev-4-revC-final.png" alt="Final crank: one continuous curve from shaft to knob" loading="lazy" decoding="async">
         <figcaption>Final</figcaption>
       </figure>
     </div>
@@ -77,13 +78,8 @@
 
   <section class="section" id="printing" aria-labelledby="printing-heading">
     <h2 id="printing-heading">Printing it</h2>
-    <p>My printer is a Bambu Lab P1S with an AMS for color changes. I turned on LAN mode so Gizmo could send jobs over my home network. It sliced the model with white for the base and gears and red for the crank, printed a small test tag first, and waited for me to say go. About three hours later it was done.</p>
-    <figure class="rotation-wrap">
-      <video id="rotation-video" autoplay loop muted playsinline poster="assets/photos/05-final-build-on-table.jpg" width="540" height="960" aria-label="A hand turns the red crank as the Wolfrom drive gears rotate">
-        <source src="assets/rotation.mp4" type="video/mp4">
-      </video>
-      <img class="rotation-still" src="assets/photos/05-final-build-on-table.jpg" width="1200" height="1600" alt="Finished white and red 3D-printed Wolfrom drive on a table" loading="lazy" decoding="async">
-    </figure>
+    <p>I never opened a slicer. I turned on developer mode on my printer, a Bambu Lab P1S, and told Grok Bot to find it on my home network using its access to a computer at home. It found the printer, worked out how to talk to the AMS, and told me which filaments were loaded. I picked the white with red it recommended, and it did the rest.</p>
+    <figure class="rotation-wrap"><img src="assets/rotation.gif" alt="A hand turns the red crank as the Wolfrom drive gears rotate" width="480" height="854" decoding="async"></figure>
   </section>
 
   <section class="section" id="photos" aria-labelledby="gallery-heading">
