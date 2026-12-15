@@ -26,6 +26,24 @@
 <link rel="preload" as="image" href="covers/shelf-top.jpg" fetchpriority="high">
 </head>
 <body>
+<link rel="stylesheet" href="/assets/css/site.css">
+<header class="site-header site-header--shelf" data-site-header>
+  <div class="site-header__inner">
+    <a class="site-wordmark" href="/">Joe Coffey</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-panel-alt" data-nav-toggle>
+      <span class="sr-only">Menu</span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav-panel-alt" class="site-nav" aria-label="Primary" data-nav-panel>
+      <a href="/alternate/" aria-current="page">Reading</a>
+      <a href="/blog/">Blog</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
 <div class="page">
 <div class="finder" id="finder">
 <input id="finder-input" class="finder-input" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Title or author" aria-label="Find a book by title or author" hidden>
@@ -48,6 +66,17 @@
 </div>
 <button type="button" id="scrim" class="scrim" hidden aria-label="Put the book back"></button>
 <div id="pull-layer" class="pull-layer" hidden></div>
+<footer class="site-footer site-footer--shelf">
+  <p class="site-footer__tag">Joe Coffey · Books, listening and projects</p>
+  <p class="site-footer__links">
+    <a href="https://github.com/caffeinatedjoe">GitHub</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="/feed.xml">Blog feed</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/joe-coffey-2232ab16">LinkedIn</a>
+  </p>
+</footer>
+<script src="/assets/js/site.js" defer></script>
 <script src="script.js"></script>
 </body>
 </html>

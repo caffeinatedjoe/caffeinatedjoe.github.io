@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<div class="page wolfrom-post">
+  <header class="mast">
+    <p class="post__eyebrow"><a href="{{ '/blog/' | relative_url }}">Blog</a></p>
+    <h1 class="kicker">{{ page.title }}</h1>
+    {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
+  </header>
+  <article class="article">
+    {{ content }}
+  </article>
+</div>
+
+<div id="lightbox" class="lightbox" hidden>
+  <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-cap">
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close enlarged image">×</button>
+    <img id="lightbox-img" class="lightbox__img" alt="">
+    <p id="lightbox-cap" class="lightbox__cap"></p>
+  </div>
+</div>

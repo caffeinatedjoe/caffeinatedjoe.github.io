@@ -1,0 +1,16 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee6">
+{% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% elsif site.description %}<meta name="description" content="{{ site.description | escape }}">{% endif %}
+<title>{% if page.home %}{{ site.title | escape }}{% elsif page.title %}{{ page.title | escape }} · {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"></noscript>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% if page.layout == 'post-wolfrom' %}
+<link rel="stylesheet" href="{{ '/wolfrom-drive/style.css' | relative_url }}">
+{% endif %}
+{% if page.extra_css %}{% for href in page.extra_css %}
+<link rel="stylesheet" href="{{ href | relative_url }}">
+{% endfor %}{% endif %}
