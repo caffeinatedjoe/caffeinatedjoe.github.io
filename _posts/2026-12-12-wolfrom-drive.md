@@ -2,7 +2,7 @@
 layout: post-wolfrom
 title: Designing a Wolfrom drive with AI
 description: I wanted an excuse to test what AI can do with 3D modeling in CAD. I'd recently learned about the Wolfrom drive and thought it would be a fun first thing to try. All the software ran on Grok Bot's computer. I only ever talked to it from my phone.
-date: 2025-11-01
+date: 2026-12-12
 permalink: /blog/wolfrom-drive/
 nav: blog
 ---
