@@ -1,0 +1,42 @@
+title: Joe Coffey
+description: Books, listening and projects
+url: "https://joecoffey.me"
+baseurl: ""
+lang: en
+timezone: America/Los_Angeles
+
+markdown: kramdown
+
+kramdown:
+  parse_block_html: true
+
+permalink: /blog/:year/:month/:day/:slug/
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+  excerpt_only: true
+
+exclude:
+  - docs/
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - vendor/
+  - README.md
+  - uploads/
+  - .github/
+  - node_modules/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: page

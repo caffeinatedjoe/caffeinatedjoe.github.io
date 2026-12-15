@@ -1,0 +1,42 @@
+{
+  "total_label": "488 books",
+  "year_2026_label": "53 books",
+  "recent": [
+    {
+      "title": "Breakneck",
+      "author": "Dan Wang",
+      "read": "December 6, 2026",
+      "cover": "/alternate/covers/thumbs/Breakneck%20--%20Dan%20Wang.jpg"
+    },
+    {
+      "title": "Exoplanet",
+      "author": "Benjamin Percy, Andy Weir",
+      "read": "November 23, 2026",
+      "cover": "/alternate/covers/thumbs/Exoplanet%20--%20Benjamin%20Percy%2C%20Andy%20Weir.jpg"
+    },
+    {
+      "title": "A Gentleman in Moscow",
+      "author": "Amor Towles",
+      "read": "November 19, 2026",
+      "cover": "/alternate/covers/thumbs/A%20Gentleman%20in%20Moscow%20--%20Amor%20Towles.jpg"
+    },
+    {
+      "title": "Daisy Darker",
+      "author": "Alice Feeney",
+      "read": "November 13, 2026",
+      "cover": "/alternate/covers/thumbs/Daisy%20Darker%20--%20Alice%20Feeney.jpg"
+    },
+    {
+      "title": "The Kaiju Preservation Society",
+      "author": "John Scalzi",
+      "read": "October 22, 2026",
+      "cover": "/alternate/covers/thumbs/The%20Kaiju%20Preservation%20Society%20--%20John%20Scalzi.jpg"
+    },
+    {
+      "title": "The Silent Patient",
+      "author": "Alex Michaelides",
+      "read": "October 15, 2026",
+      "cover": "/alternate/covers/thumbs/The%20Silent%20Patient%20--%20Alex%20Michaelides.jpg"
+    }
+  ]
+}

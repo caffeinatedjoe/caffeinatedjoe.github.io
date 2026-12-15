@@ -1,32 +1,84 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body>
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tabletop.js/1.5.1/tabletop.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.1/papaparse.min.js"></script>    
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="js/script.js"></script>
+---
+layout: default
+home: true
+permalink: /
+---
+{% assign reading = site.data.reading %}
+{% assign ep = site.data.podcast %}
 
-    <div class="jumbotron jumbotron-fluid">
-      <div class="container" style="width: 80%">
-        <h1 class="display-3 text-center">Joe's Reading List</h1>
-        <p class="lead text-center">These are the books I have read.</p>
-        <p class="text-center"><a href="timeline/">History timeline for kids</a></p>
-      </div>
-    </div>
-    <div class='container-fluid'>
-      <div class='bookList table table-striped center' style="margin-top: 50px; margin-bottom: 50px">
-      </div>
-    </div>
-  </body>
-</html>
+<section class="home-hero">
+<h1>Hi, I'm Joe Coffey.</h1>
+<p>I'm not a fan of traditional social media. I wanted a site where I control the aesthetic, the content, and the feel. This is where I share some of my inputs and outputs: the books I've read, the podcasted articles I'm reading (listening to 😏), and the projects I'm building and playing with.</p>
+<p class="home-navlinks">
+<a href="{{ '/alternate/' | relative_url }}">Reading</a>
+<a href="{{ '/blog/' | relative_url }}">Blog</a>
+<a href="{{ '/projects/' | relative_url }}">Projects</a>
+</p>
+</section>
+
+<section class="home-section" aria-labelledby="reading-heading">
+<h2 id="reading-heading">Recently finished</h2>
+{% if reading.total_label %}<p class="home-section__note">{{ reading.total_label }}{% if reading.year_2026_label %} · {{ reading.year_2026_label }} this year{% endif %}</p>{% endif %}
+<ul class="reading-strip">
+{% for book in reading.recent %}
+<li>
+<a class="book-chip" href="{{ '/alternate/' | relative_url }}">
+<img src="{{ book.cover }}" alt="Cover of {{ book.title }}" width="200" height="200" loading="lazy" decoding="async">
+<p class="book-chip__title">{{ book.title }}</p>
+<p class="book-chip__meta">{{ book.author }}<br>{{ book.read }}</p>
+</a>
+</li>
+{% endfor %}
+</ul>
+<p><a class="text-link" href="{{ '/alternate/' | relative_url }}">See the whole shelf</a></p>
+</section>
+
+<section class="home-section" aria-labelledby="writing-heading">
+<h2 id="writing-heading">Latest writing</h2>
+<ul class="blog-list">
+{% for post in site.posts limit:2 %}
+<li>
+<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+{% if post.description %}<p>{{ post.description }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+<p><a class="text-link" href="{{ '/blog/' | relative_url }}">All posts</a></p>
+</section>
+
+<section class="home-section" aria-labelledby="listen-heading">
+<h2 id="listen-heading">Latest from Hermes Signal</h2>
+<div class="episode-card" data-podcast-episode>
+<h3><span data-ep-title>{{ ep.title }}</span></h3>
+<p>Published {{ ep.published }} · {{ ep.duration }}</p>
+<p>Hermes Signal is a podcast of talks and write-ups about AI agents, picked and turned into episodes to listen to.</p>
+<div class="episode-card__actions"><a href="{{ ep.show_url }}">Listen on the show page</a></div>
+<p class="feed-url">Feed: <a href="{{ ep.feed_url }}">{{ ep.feed_url }}</a></p>
+</div>
+</section>
+
+<section class="home-section" aria-labelledby="now-heading">
+<h2 id="now-heading">Now</h2>
+<p>I'm working on a VR game for the Quest 2, a Quidditch pitch where you fly a broom and try to catch the golden snitch. I'm also turning this site into one place for everything I share.</p>
+<p><a href="/quest-xr/">VR game</a></p>
+</section>
+
+<section class="home-section" aria-labelledby="featured-heading">
+<h2 id="featured-heading">Featured project</h2>
+<p class="home-featured-title">Designing a Wolfrom drive with AI</p>
+<p>I wanted to see what AI could do with 3D modeling in CAD. I described a Wolfrom drive demo toy from my phone, and an AI CAD bot designed it. Then it was printed on my 3D printer.</p>
+<p><a class="text-link" href="{{ '/blog/wolfrom-drive/' | relative_url }}">Read the post</a></p>
+</section>
+
+<section class="home-section" aria-labelledby="colophon-heading">
+<h2 id="colophon-heading">How this site is built</h2>
+<p>Most of this site was built by AI agents. I told them what I wanted, usually from my phone, and reviewed what they made. The pages are plain HTML, CSS and a little JavaScript, and blog posts are Markdown. GitHub Pages hosts all of it.</p>
+<p><a href="{{ '/blog/wolfrom-drive/' | relative_url }}">Wolfrom drive post</a> · <a href="{{ '/blog/jellyfin-rips/' | relative_url }}">Jellyfin rips post</a></p>
+</section>
+
+<section class="home-section" aria-labelledby="projects-heading">
+<h2 id="projects-heading">Projects</h2>
+<p>Things I've built, mostly with AI agents doing the typing.</p>
+<p><a class="text-link" href="{{ '/projects/' | relative_url }}">See all projects</a></p>
+</section>
