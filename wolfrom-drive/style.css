@@ -294,7 +294,7 @@ a:hover {
   --poster-color: transparent;
 }
 
-.viewer-fallback {
+.viewer-slot .viewer-fallback-label:not(.sr-only) {
   display: grid;
   place-items: center;
   margin: 0;
