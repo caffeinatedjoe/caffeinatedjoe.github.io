@@ -19,7 +19,7 @@ nav: blog
 <p>"Please design a wolfram drive demo toy that is print in place and shows off how it works. Use herringbone gears and shoot for a 50:1 ratio. Make it hand crank able with some clear indicator of rotation on the output."</p>
 </blockquote>
 <p>About half an hour later Gizmo had a model. It ran the gear math, built the parts, checked for collisions, and sent me screenshots. The ratio came out at exactly 50:1.</p>
-<figure class="draft-figure"><img src="/wolfrom-drive/assets/cad/first-draft.png" alt="Gizmo's first rough render of the Wolfrom drive" loading="lazy" decoding="async"><figcaption>Gizmo's first draft</figcaption></figure>
+<figure class="draft-figure" markdown="0"><img src="/wolfrom-drive/assets/cad/first-draft.png" alt="Gizmo's first rough render of the Wolfrom drive" loading="lazy" decoding="async"><figcaption>Gizmo's first draft</figcaption></figure>
 <p>Then I had it check the clearances:</p>
 <blockquote class="pull-quote">
 <p>"I want you to review what people recommend as best practice for this printer for clearances"</p>
@@ -40,7 +40,7 @@ nav: blog
 </blockquote>
 <p>Gizmo rebuilt the whole crank as one continuous shape, and it still prints without supports.</p>
 
-<div class="handle-strip" aria-label="Handle revision stages">
+<div class="handle-strip" markdown="0" aria-label="Handle revision stages">
 <figure>
 <img src="/wolfrom-drive/assets/cad/handle-rev-1-revB-sharp-joint.png" alt="First version crank: round shaft meets a flat angled bar with a hard corner" loading="lazy" decoding="async">
 <figcaption>The first version</figcaption>
@@ -67,7 +67,7 @@ nav: blog
 
 <section class="section" id="photos" aria-labelledby="gallery-heading">
 <h2 id="gallery-heading">Photos</h2>
-<div class="photo-set">
+<div class="photo-set" markdown="0">
 <div id="gallery" class="gallery"></div>
 <figure class="rotation-wrap"><img src="/wolfrom-drive/assets/rotation.gif" alt="A hand turns the red crank as the Wolfrom drive gears rotate" width="480" height="854" decoding="async"><figcaption>Turning the crank.</figcaption></figure>
 </div>
@@ -81,7 +81,7 @@ nav: blog
 <section class="section" id="try-it" aria-labelledby="try-heading">
 <h2 id="try-it-heading">Try it yourself</h2>
 <p>Spin the model around, or download the STEP file and print your own.</p>
-<div class="viewer-panel" aria-labelledby="viewer-title">
+<div class="viewer-panel" markdown="0" aria-labelledby="viewer-title">
 <div class="viewer-panel__head">
 <p id="viewer-title">3D view</p>
 <div class="viewer-panel__actions">
