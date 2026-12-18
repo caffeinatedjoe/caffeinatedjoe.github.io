@@ -1,7 +1,13 @@
 {
-  "total_label": "488 books",
-  "year_2026_label": "53 books",
+  "total_label": "489 books",
+  "year_2026_label": "54 books",
   "recent": [
+    {
+      "title": "Last Ride",
+      "author": "Craig Alanson",
+      "read": "December 18, 2026",
+      "cover": "/alternate/covers/thumbs/Last%20Ride%20--%20Craig%20Alanson.jpg"
+    },
     {
       "title": "Breakneck",
       "author": "Dan Wang",
@@ -31,12 +37,6 @@
       "author": "John Scalzi",
       "read": "October 22, 2026",
       "cover": "/alternate/covers/thumbs/The%20Kaiju%20Preservation%20Society%20--%20John%20Scalzi.jpg"
-    },
-    {
-      "title": "The Silent Patient",
-      "author": "Alex Michaelides",
-      "read": "October 15, 2026",
-      "cover": "/alternate/covers/thumbs/The%20Silent%20Patient%20--%20Alex%20Michaelides.jpg"
     }
   ]
 }
