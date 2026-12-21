@@ -20,7 +20,25 @@ FALLBACK_EPISODE = {
     "duration": "1 hr 12 min",
     "show_url": "/caffeinatedClaw/",
     "feed_url": "/caffeinatedClaw/podcast.xml",
+    "artwork": "/caffeinatedClaw/cover.jpg",
 }
+
+ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
+
+
+def normalize_artwork_url(href: str) -> str:
+    if not href:
+        return FALLBACK_EPISODE["artwork"]
+    if href.startswith("/"):
+        return href
+    for marker in ("/caffeinatedClaw/", "caffeinatedClaw/"):
+        idx = href.find(marker)
+        if idx >= 0:
+            path = href[idx:]
+            if not path.startswith("/"):
+                path = "/" + path
+            return path
+    return FALLBACK_EPISODE["artwork"]
 
 
 def parse_alternate() -> dict:
@@ -120,12 +138,22 @@ def fetch_podcast() -> dict:
         elif len(parts) == 2:
             duration = fmt_duration(parts[0] * 60 + parts[1])
 
+    artwork_el = channel.find(f"{{{ITUNES_NS}}}image")
+    artwork_href = artwork_el.get("href", "") if artwork_el is not None else ""
+    if not artwork_href:
+        image_el = channel.find("image")
+        if image_el is not None:
+            url_el = image_el.find("url")
+            if url_el is not None and url_el.text:
+                artwork_href = url_el.text.strip()
+
     return {
         "title": title or FALLBACK_EPISODE["title"],
         "published": parse_rfc2822_date(pub) if pub else FALLBACK_EPISODE["published"],
         "duration": duration,
         "show_url": "/caffeinatedClaw/",
         "feed_url": "/caffeinatedClaw/podcast.xml",
+        "artwork": normalize_artwork_url(artwork_href),
         "source": "feed",
     }
 

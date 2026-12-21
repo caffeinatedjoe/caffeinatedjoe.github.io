@@ -1,7 +1,8 @@
 ---
 layout: post
 title: "Ripping my discs into Jellyfin with Grok Bot"
-date: 2026-12-15
+date: 2026-11-02
+thumb: /assets/img/jellyfin-rips-thumb.svg
 permalink: /blog/jellyfin-rips/
 description: How I got my DVDs and Blu-rays into my Jellyfin library by texting Grok Bot from my phone.
 nav: blog

@@ -5,6 +5,7 @@ description: I wanted an excuse to test what AI can do with 3D modeling in CAD. 
 date: 2026-12-12
 permalink: /blog/wolfrom-drive/
 nav: blog
+thumb: /wolfrom-drive/assets/photos/04-handle-closeup.jpg
 ---
 
 <section class="section" id="setup" aria-labelledby="setup-heading">
