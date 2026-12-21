@@ -793,6 +793,109 @@ a:hover {
   margin-bottom: 0;
 }
 
+.post-figure {
+  margin: 1.75rem 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(36, 31, 27, 0.06);
+}
+
+.post-figure img,
+.post-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.post-figure__caption {
+  margin: 0;
+  padding: 0.65rem 1rem 0.75rem;
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--meta);
+  border-top: 1px solid var(--line);
+}
+
+.encode-spec-card {
+  margin: 1.5rem 0 1.75rem;
+  padding: 1.1rem 1.15rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    linear-gradient(165deg, rgba(255, 252, 245, 0.95), rgba(231, 220, 203, 0.45)),
+    var(--surface);
+  box-shadow: 0 8px 20px rgba(36, 31, 27, 0.05);
+}
+
+.encode-spec-card__title {
+  margin: 0 0 0.85rem;
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.encode-spec-card__grid {
+  display: grid;
+  gap: 0.55rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.encode-spec-card__grid > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9.5rem) 1fr;
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+}
+
+.encode-spec-card__grid dt {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.encode-spec-card__grid dd {
+  margin: 0;
+  color: #3d362f;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 0.98rem;
+}
+
+.encode-spec-card__grid code {
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+  font-size: 0.86em;
+  color: var(--ink);
+  background: rgba(36, 31, 27, 0.06);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+@media (max-width: 420px) {
+  .encode-spec-card__grid > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .encode-spec-card__grid > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
 .blog-list {
   list-style: none;
   margin: 0;
