@@ -6,15 +6,18 @@
 
   function closeNav() {
     toggle.setAttribute("aria-expanded", "false");
+    toggle.classList.remove("is-active");
     panel.classList.remove("is-open");
     document.body.classList.remove("nav-open");
   }
 
   toggle.addEventListener("click", function () {
     var open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", open ? "false" : "true");
-    panel.classList.toggle("is-open", !open);
-    document.body.classList.toggle("nav-open", !open);
+    var nextOpen = !open;
+    toggle.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+    toggle.classList.toggle("is-active", nextOpen);
+    panel.classList.toggle("is-open", nextOpen);
+    document.body.classList.toggle("nav-open", nextOpen);
   });
 
   panel.querySelectorAll("a").forEach(function (link) {

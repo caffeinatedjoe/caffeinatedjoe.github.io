@@ -12,7 +12,9 @@
   --gold: var(--accent);
   --pad: 0.85rem;
   --content-max: 42rem;
-  --wide-max: 52rem;
+  --wide-max: 65rem;
+  --tap: 2.75rem;
+  --page-max: 1040px;
 }
 
 * {
@@ -49,7 +51,7 @@ body {
   width: min(1180px, 100%);
   margin-inline: auto;
   padding:
-    calc(1.15rem + env(safe-area-inset-top, 0px))
+    calc(0.35rem + env(safe-area-inset-top, 0px))
     calc(var(--pad) + env(safe-area-inset-right, 0px))
     calc(2.6rem + env(safe-area-inset-bottom, 0px))
     calc(var(--pad) + env(safe-area-inset-left, 0px));
@@ -107,11 +109,11 @@ a:hover {
 }
 
 .handle-strip {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 1rem;
   margin: 1.35rem 0 1.5rem;
-  max-width: var(--content-max);
+  max-width: var(--page-max);
 }
 
 .handle-strip figure {
@@ -137,9 +139,10 @@ a:hover {
   color: var(--muted);
 }
 
-.draft-figure {
+.draft-figure,
+.cad-figure {
   margin: 1.25rem 0 1.5rem;
-  max-width: var(--content-max);
+  max-width: var(--page-max);
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
@@ -170,8 +173,9 @@ a:hover {
   padding-top: 0.35rem;
 }
 
-.section h2 {
+.section > h2 {
   margin: 0 0 1rem;
+  max-width: var(--content-max);
   color: var(--ink);
   font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   font-weight: 600;
@@ -180,7 +184,7 @@ a:hover {
   line-height: 1.15;
 }
 
-.section p {
+.section > p {
   max-width: var(--content-max);
   margin: 0 0 1rem;
 }
@@ -189,9 +193,10 @@ a:hover {
   margin-bottom: 0;
 }
 
-.viewer-panel {
+.viewer-panel,
+.viewer-wrap {
   margin: 2rem 0 0;
-  max-width: var(--wide-max);
+  max-width: var(--page-max);
   border-radius: 14px;
   border: 1px solid var(--line);
   background:
@@ -235,7 +240,8 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-height: 2.5rem;
+  min-height: var(--tap);
+  min-width: var(--tap);
   padding: 0.45rem 0.95rem;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -432,6 +438,12 @@ a:hover {
   overflow: hidden;
 }
 
+.lightbox__img-slot {
+  min-height: 0;
+  background: #111;
+}
+
+.lightbox__img-slot .lightbox__img,
 .lightbox__img {
   display: block;
   width: 100%;
@@ -485,15 +497,20 @@ a:hover {
   border: 0;
 }
 
+@media (min-width: 768px) {
+  .handle-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
 @media (min-width: 900px) {
   :root {
     --pad: 2rem;
-    --content-max: 100%;
-    --wide-max: 100%;
   }
 
   .page {
-    width: min(1040px, 100%);
+    width: min(var(--page-max), 100%);
   }
 
   /* Photos left (stacked), portrait GIF right spanning both rows.
