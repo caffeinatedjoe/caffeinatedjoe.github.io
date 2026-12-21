@@ -47,5 +47,4 @@
   <polygon points="280,158 294,164 280,170" fill="#7c3e28"/>
   <path d="M430 164h52" stroke="#7c3e28" stroke-width="5" stroke-linecap="round"/>
   <polygon points="482,158 496,164 482,170" fill="#7c3e28"/>
-  <text x="400" y="292" text-anchor="middle" font-family="Outfit, Avenir Next, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#5c554c" letter-spacing="0.06em">OWN THE DISCS · RUN JELLYFIN · WATCH ANYWHERE AT HOME</text>
 </svg>

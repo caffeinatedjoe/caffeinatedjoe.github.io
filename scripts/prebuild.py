@@ -74,7 +74,7 @@ def parse_alternate() -> dict:
                 "cover": "/alternate/" + thumb.replace(" ", "%20"),
             }
         )
-        if len(books) >= 6:
+        if len(books) >= 9:
             break
 
     return {

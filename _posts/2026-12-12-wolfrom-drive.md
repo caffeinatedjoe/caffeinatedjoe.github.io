@@ -1,7 +1,7 @@
 ---
 layout: post-wolfrom
 title: Designing a Wolfrom drive with AI
-description: I wanted an excuse to test what AI can do with 3D modeling in CAD. I'd recently learned about the Wolfrom drive and thought it would be a fun first thing to try. All the software ran on Grok Bot's computer. I only ever talked to it from my phone.
+description: I tested what an AI agent can build in 3D CAD by having Gizmo design a 50:1 print-in-place Wolfrom drive while I directed everything from my phone.
 date: 2026-12-12
 permalink: /blog/wolfrom-drive/
 nav: blog
@@ -20,7 +20,7 @@ thumb: /wolfrom-drive/assets/photos/04-handle-closeup.jpg
 <p>"Please design a wolfram drive demo toy that is print in place and shows off how it works. Use herringbone gears and shoot for a 50:1 ratio. Make it hand crank able with some clear indicator of rotation on the output."</p>
 </blockquote>
 <p>About half an hour later Gizmo had a model. It ran the gear math, built the parts, checked for collisions, and sent me screenshots. The ratio came out at exactly 50:1.</p>
-<figure class="draft-figure" markdown="0"><img src="/wolfrom-drive/assets/cad/first-draft.png" alt="Gizmo's first rough render of the Wolfrom drive" loading="lazy" decoding="async"><figcaption>Gizmo's first draft</figcaption></figure>
+<figure class="draft-figure cad-figure" markdown="0"><img src="/wolfrom-drive/assets/cad/first-draft.png" alt="Gizmo's first rough render of the Wolfrom drive" width="514" height="438" loading="lazy" decoding="async"><figcaption>Gizmo's first draft</figcaption></figure>
 <p>Then I had it check the clearances:</p>
 <blockquote class="pull-quote">
 <p>"I want you to review what people recommend as best practice for this printer for clearances"</p>
@@ -43,19 +43,19 @@ thumb: /wolfrom-drive/assets/photos/04-handle-closeup.jpg
 
 <div class="handle-strip" markdown="0" aria-label="Handle revision stages">
 <figure>
-<img src="/wolfrom-drive/assets/cad/handle-rev-1-revB-sharp-joint.png" alt="First version crank: round shaft meets a flat angled bar with a hard corner" loading="lazy" decoding="async">
+<img src="/wolfrom-drive/assets/cad/handle-rev-1-revB-sharp-joint.png" alt="First version crank: round shaft meets a flat angled bar with a hard corner" width="900" height="700" loading="lazy" decoding="async">
 <figcaption>The first version</figcaption>
 </figure>
 <figure>
-<img src="/wolfrom-drive/assets/cad/handle-rev-2-loft-draft1-bulge.png" alt="First loft: smooth tube with a bulb at the shaft-to-arm transition" loading="lazy" decoding="async">
+<img src="/wolfrom-drive/assets/cad/handle-rev-2-loft-draft1-bulge.png" alt="First loft: smooth tube with a bulb at the shaft-to-arm transition" width="900" height="700" loading="lazy" decoding="async">
 <figcaption>First loft</figcaption>
 </figure>
 <figure>
-<img src="/wolfrom-drive/assets/cad/handle-rev-3-loft-draft2.png" alt="Second loft: top flares into the knob; lower bulb remains" loading="lazy" decoding="async">
+<img src="/wolfrom-drive/assets/cad/handle-rev-3-loft-draft2.png" alt="Second loft: top flares into the knob; lower bulb remains" width="900" height="700" loading="lazy" decoding="async">
 <figcaption>Second loft</figcaption>
 </figure>
 <figure>
-<img src="/wolfrom-drive/assets/cad/handle-rev-4-revC-final.png" alt="Final crank: one continuous curve from shaft to knob" loading="lazy" decoding="async">
+<img src="/wolfrom-drive/assets/cad/handle-rev-4-revC-final.png" alt="Final crank: one continuous curve from shaft to knob" width="900" height="700" loading="lazy" decoding="async">
 <figcaption>Final</figcaption>
 </figure>
 </div>

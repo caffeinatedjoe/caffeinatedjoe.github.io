@@ -154,20 +154,30 @@
   function initLightbox() {
     var lb = document.getElementById("lightbox");
     var dialog = lb && lb.querySelector(".lightbox__dialog");
-    var img = document.getElementById("lightbox-img");
+    var imgSlot = document.getElementById("lightbox-img-slot");
     var cap = document.getElementById("lightbox-cap");
     var closeBtn = document.getElementById("lightbox-close");
     var gallery = document.getElementById("gallery");
     var lastFocus = null;
+    var img = null;
 
-    if (!lb || !dialog || !img || !cap || !closeBtn || !gallery) return;
+    if (!lb || !dialog || !imgSlot || !cap || !closeBtn || !gallery) return;
 
     function openAt(index) {
       var item = GALLERY[index];
       if (!item) return;
       lastFocus = document.activeElement;
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "lightbox__img";
+        img.id = "lightbox-img";
+      }
       img.src = item.src;
       img.alt = item.alt;
+      img.width = item.width;
+      img.height = item.height;
+      imgSlot.innerHTML = "";
+      imgSlot.appendChild(img);
       cap.textContent = item.caption;
       lb.hidden = false;
       document.body.style.overflow = "hidden";
@@ -176,7 +186,8 @@
 
     function close() {
       lb.hidden = true;
-      img.removeAttribute("src");
+      imgSlot.innerHTML = "";
+      img = null;
       document.body.style.overflow = "";
       if (lastFocus && typeof lastFocus.focus === "function") {
         lastFocus.focus();

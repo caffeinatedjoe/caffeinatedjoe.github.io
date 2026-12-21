@@ -1,0 +1,42 @@
+{% comment %}
+  Previous / next use site.posts order (newest first).
+  Previous = older post; Next = newer post.
+{% endcomment %}
+{% assign post_index = nil %}
+{% for nav_post in site.posts %}
+  {% if nav_post.url == page.url %}
+    {% assign post_index = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+{% assign nav_prev = nil %}
+{% assign nav_next = nil %}
+{% if post_index != nil %}
+  {% assign prev_idx = post_index | plus: 1 %}
+  {% assign next_idx = post_index | minus: 1 %}
+  {% for nav_post in site.posts %}
+    {% if forloop.index0 == prev_idx %}
+      {% assign nav_prev = nav_post %}
+    {% endif %}
+    {% if forloop.index0 == next_idx %}
+      {% assign nav_next = nav_post %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav__all text-link" href="{{ '/blog/' | relative_url }}">← All posts</a>
+  <div class="post-nav__adjacent">
+    {% if nav_prev %}
+    <a class="post-nav__link post-nav__link--prev" href="{{ nav_prev.url | relative_url }}"><span class="post-nav__label">Previous</span> <span class="post-nav__title">{{ nav_prev.title }}</span></a>
+    {% else %}
+    <span class="post-nav__link post-nav__link--empty" aria-hidden="true"></span>
+    {% endif %}
+    {% if nav_next %}
+    <a class="post-nav__link post-nav__link--next" href="{{ nav_next.url | relative_url }}"><span class="post-nav__label">Next</span> <span class="post-nav__title">{{ nav_next.title }}</span></a>
+    {% else %}
+    <span class="post-nav__link post-nav__link--empty" aria-hidden="true"></span>
+    {% endif %}
+  </div>
+  {% if include.projects_link %}
+  <p class="post-nav__extra"><a class="text-link" href="{{ '/projects/' | relative_url }}">All projects</a></p>
+  {% endif %}
+</nav>

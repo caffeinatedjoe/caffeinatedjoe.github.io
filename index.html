@@ -11,7 +11,7 @@ permalink: /
 
 <section class="home-hero home-panel">
 <h1>Hi, I'm Joe Coffey.</h1>
-<p>I'm not a fan of traditional social media. I wanted a site where I control the aesthetic, the content, and the feel. This is where I share some of my inputs and outputs: the books I've read, the podcasted articles I'm reading (listening to 😏), and the projects I'm building and playing with.</p>
+<p>I don't use much social media, so I built a corner of the web I control. This is where I keep what I'm reading, the AI agent articles I turn into podcast episodes, and the hardware and software projects I build on the side.</p>
 </section>
 
 <section class="home-section home-panel" aria-labelledby="reading-heading">
@@ -59,8 +59,8 @@ permalink: /
 <section class="home-section home-panel home-bento__project" aria-labelledby="featured-heading">
 <h2 id="featured-heading">Featured project</h2>
 <div class="home-featured">
-<a class="home-featured__visual" href="{{ '/core-sample/' | relative_url }}">
-<img src="{{ '/assets/img/core-sample-icon-180.png' | relative_url }}" alt="Core Sample app icon" width="180" height="180" loading="lazy" decoding="async">
+<a class="home-featured__visual home-featured__visual--phone" href="{{ '/core-sample/' | relative_url }}">
+<img src="{{ '/assets/img/core-sample-mobile.png' | relative_url }}" alt="Core Sample on iPhone with the Welcome note open" width="585" height="1266" loading="lazy" decoding="async">
 <span class="home-featured__device" aria-hidden="true"></span>
 </a>
 <div class="home-featured__copy">
@@ -83,8 +83,8 @@ permalink: /
 <h3 class="home-listen-card__title"><span data-ep-title>{{ ep.title }}</span></h3>
 <p class="home-listen-card__meta">Published {{ ep.published }} · {{ ep.duration }}</p>
 <p>Hermes Signal is a podcast of talks and write-ups about AI agents, picked and turned into episodes to listen to.</p>
-<p><a href="{{ ep.show_url | relative_url }}">Listen on the show page</a></p>
-<p class="home-listen-card__feed">Feed: <a href="{{ ep.feed_url | relative_url }}">{{ ep.feed_url }}</a></p>
+<p><a class="text-link" href="{{ ep.show_url | relative_url }}">Listen on the show page</a></p>
+<p class="home-listen-card__feed"><a class="text-link" href="{{ ep.feed_url | relative_url }}">Subscribe via RSS</a></p>
 </div>
 </div>
 </section>
