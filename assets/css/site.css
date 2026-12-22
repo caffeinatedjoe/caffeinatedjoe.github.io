@@ -755,6 +755,14 @@ a:hover {
   object-position: top center;
 }
 
+.project-card__visual--contain {
+  background: #0c0f14;
+}
+
+.project-card__visual--contain img {
+  object-fit: contain;
+}
+
 .project-card__body {
   display: flex;
   flex-direction: column;
@@ -776,10 +784,6 @@ a:hover {
   font-size: 0.95rem;
   line-height: 1.5;
   color: #3d362f;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
 }
 
 .project-card__actions {
@@ -1106,6 +1110,10 @@ p.post-actions {
   background: var(--surface);
   overflow: hidden;
   box-shadow: 0 10px 24px rgba(36, 31, 27, 0.06);
+}
+
+.post-figure p {
+  margin: 0;
 }
 
 .post-figure img,
