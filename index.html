@@ -9,7 +9,7 @@ permalink: /
 
 <div class="home-page">
 
-<section class="home-hero home-panel">
+<section class="home-hero">
 <h1>Hi, I'm Joe Coffey.</h1>
 <p>I don't use much social media, so I built a corner of the web I control. This is where I keep what I'm reading, the AI agent articles I turn into podcast episodes, and the hardware and software projects I build on the side.</p>
 </section>
@@ -58,34 +58,38 @@ permalink: /
 <div class="home-bento">
 <section class="home-section home-panel home-bento__project" aria-labelledby="featured-heading">
 <h2 id="featured-heading">Featured project</h2>
-<div class="home-featured">
-<a class="home-featured__visual home-featured__visual--phone" href="{{ '/core-sample/' | relative_url }}">
-<img src="{{ '/assets/img/core-sample-mobile.png' | relative_url }}" alt="Core Sample on iPhone with the Welcome note open" width="585" height="1266" loading="lazy" decoding="async">
-<span class="home-featured__device" aria-hidden="true"></span>
-</a>
-<div class="home-featured__copy">
-<p class="home-featured-title">Core Sample</p>
-<p>An iPhone-first Markdown notes PWA. It works offline, installs to the home screen, and syncs with GitHub.</p>
-<p class="home-featured__links">
+<div class="home-bento-card">
+<div class="home-bento-card__header">
+<img class="home-bento-card__icon home-bento-card__icon--app" src="{{ '/assets/img/core-sample-icon-180.png' | relative_url }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+<div class="home-bento-card__headline">
+<p class="home-bento-card__title">Core Sample</p>
+<p class="home-bento-card__subtitle">iPhone-first Markdown notes PWA</p>
+</div>
+</div>
+<p class="home-bento-card__desc">An iPhone-first Markdown notes PWA. It works offline, installs to the home screen, and syncs with GitHub.</p>
+<p class="home-bento-card__actions">
 <a class="text-link" href="{{ '/core-sample/' | relative_url }}">Open the app</a>
 <a class="text-link" href="https://github.com/caffeinatedjoe/core-sample">Repo</a>
 <a class="text-link" href="{{ '/projects/' | relative_url }}">All projects</a>
 </p>
 </div>
-</div>
 </section>
 
 <section class="home-section home-panel home-bento__listen" aria-labelledby="listen-heading">
 <h2 id="listen-heading">Latest from Hermes Signal</h2>
-<div class="home-listen-card" data-podcast-episode>
-<img class="home-listen-card__art" src="{{ podcast_art | relative_url }}" alt="" width="300" height="300" loading="lazy" decoding="async">
-<div class="home-listen-card__body">
-<h3 class="home-listen-card__title"><span data-ep-title>{{ ep.title }}</span></h3>
-<p class="home-listen-card__meta">Published {{ ep.published }} · {{ ep.duration }}</p>
-<p>Hermes Signal is a podcast of talks and write-ups about AI agents, picked and turned into episodes to listen to.</p>
-<p><a class="text-link" href="{{ ep.show_url | relative_url }}">Listen on the show page</a></p>
-<p class="home-listen-card__feed"><a class="text-link" href="{{ ep.feed_url | relative_url }}">Subscribe via RSS</a></p>
+<div class="home-bento-card" data-podcast-episode>
+<div class="home-bento-card__header">
+<img class="home-bento-card__icon home-bento-card__icon--podcast" src="{{ podcast_art | relative_url }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+<div class="home-bento-card__headline">
+<h3 class="home-bento-card__title"><span data-ep-title>{{ ep.title }}</span></h3>
+<p class="home-bento-card__subtitle">Published {{ ep.published }} · {{ ep.duration }}</p>
 </div>
+</div>
+<p class="home-bento-card__desc">Hermes Signal is a podcast of talks and write-ups about AI agents, picked and turned into episodes to listen to.</p>
+<p class="home-bento-card__actions">
+<a class="text-link" href="{{ ep.show_url | relative_url }}">Listen on the show page</a>
+<a class="text-link" href="{{ ep.feed_url | relative_url }}">Subscribe via RSS</a>
+</p>
 </div>
 </section>
 </div>

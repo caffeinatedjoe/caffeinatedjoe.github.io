@@ -2,7 +2,7 @@
 layout: post
 title: "From owned discs to Jellyfin, with Grok Bot doing the tedious parts"
 date: 2026-11-02
-thumb: /assets/img/jellyfin-rips-hero.svg
+thumb: /assets/img/jellyfin-tv-home.jpg
 permalink: /blog/jellyfin-rips/
 description: I put Jellyfin on an old laptop, let Grok Bot run the rip-and-encode scripts, and ended up with ad-free movies on our Android TV projector.
 nav: blog
@@ -18,6 +18,11 @@ My family does not chase every new streaming release. We cycle through a list of
 ## Why Jellyfin
 
 I looked at the usual self-hosted options and Jellyfin checked the most boxes with the least fuss. The UI is simple. There are no ads baked into the experience, no tie-ins to other platforms, and no slow creep toward another subscription tier. Plex fans can keep Plex. I was looking at you, Plex, when I picked Jellyfin.
+
+<figure class="post-figure" markdown="0">
+<img src="{{ '/assets/img/jellyfin-tv-home.jpg' | relative_url }}" alt="Jellyfin home screen on a living-room projector with Next up and Continue watching rows" width="1400" height="788" loading="lazy" decoding="async">
+<figcaption class="post-figure__caption">Jellyfin on the living-room projector: ripped discs under Next up and Continue watching, with no ads or upsells.</figcaption>
+</figure>
 
 ## The hardware, and handing the laptop to Grok Bot
 
@@ -66,6 +71,11 @@ Once the scripts were trusted, the routine got stupidly simple. Drop a disc in t
 Ripping was only half the living-room win. I also had the bot tune Jellyfin's presentation a bit, the kind of small layout and style tweaks that are tedious when you are clicking through admin screens on a cracked laptop.
 
 The projector stick shipped with a stock Android TV launcher full of promoted rows. Around certain holidays the home screen ads drift into horror movie territory, which is not what you want when kids are navigating to cartoons. From the Jellyfin laptop the bot scanned the local network, found the Epson Android TV stick, connected over ADB, disabled the bloat we do not use, and set Projectivy Launcher as the default home screen. The spammy rows are gone. Jellyfin is one click away.
+
+<figure class="post-figure" markdown="0">
+<img src="{{ '/assets/img/jellyfin-projectivy-home.jpg' | relative_url }}" alt="Projectivy Launcher home screen on the projector with a small grid of app icons" width="1400" height="788" loading="lazy" decoding="async">
+<figcaption class="post-figure__caption">The projector home screen after switching to Projectivy Launcher: eight apps, zero promoted rows.</figcaption>
+</figure>
 
 ## Takeaway
 
