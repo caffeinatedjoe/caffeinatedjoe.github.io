@@ -20,8 +20,8 @@ nav: projects
     </div>
   </li>
   <li class="project-card">
-    <a class="project-card__visual" href="/caffeinatedClaw/">
-      <img src="{{ '/caffeinatedClaw/cover.jpg' | relative_url }}" alt="Hermes Signal podcast cover art" width="300" height="300" loading="lazy" decoding="async">
+    <a class="project-card__visual project-card__visual--contain" href="/caffeinatedClaw/">
+      <img src="{{ '/caffeinatedClaw/cover.jpg' | relative_url }}" alt="Hermes Signal podcast cover art" width="1400" height="1400" loading="lazy" decoding="async">
     </a>
     <div class="project-card__body">
       <h2>Hermes Signal</h2>
@@ -79,7 +79,7 @@ nav: projects
       <h2>Wolfrom Drive</h2>
       <p>A 50:1 print-in-place herringbone planetary gear toy designed in SolidCraft CAD by an AI agent from my phone.</p>
       <div class="project-card__actions" aria-label="Wolfrom Drive links">
-        <a class="btn btn--primary" href="/blog/wolfrom-drive/">Read the build + 3D viewer</a>
+        <a class="btn btn--primary" href="/blog/wolfrom-drive/">Read the build</a>
         <a class="btn btn--secondary" href="/wolfrom-drive/assets/wolfrom-drive-step.zip">Download STEP</a>
       </div>
     </div>

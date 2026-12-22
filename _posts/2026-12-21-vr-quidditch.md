@@ -8,9 +8,7 @@ nav: blog
 thumb: /assets/img/vr-quidditch-live.png
 ---
 
-<figure class="post-figure">
-<img src="{{ '/assets/img/vr-quidditch-live.png' | relative_url }}" alt="VR Quidditch pitch in the Quest browser with hoops, braziers, castle, and dragon" width="1280" height="800" loading="eager" decoding="async">
-</figure>
+<figure class="post-figure"><img src="{{ '/assets/img/vr-quidditch-live.png' | relative_url }}" alt="VR Quidditch pitch in the Quest browser with hoops, braziers, castle, and dragon" width="1280" height="800" loading="eager" decoding="async"></figure>
 
 <p class="post-actions">
 <a class="btn btn--primary" href="{{ '/vr-quidditch/' | relative_url }}">Launch VR Quidditch</a>
