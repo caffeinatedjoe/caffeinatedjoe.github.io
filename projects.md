@@ -8,18 +8,6 @@ nav: projects
 
 <ul class="project-cards">
   <li class="project-card">
-    <a class="project-card__visual" href="/timeline/">
-      <img src="{{ '/assets/img/creation-to-today.png' | relative_url }}" alt="Creation to Today timeline on desktop" width="1280" height="800" loading="lazy" decoding="async">
-    </a>
-    <div class="project-card__body">
-      <h2>Creation to Today</h2>
-      <p>An interactive history timeline for kids, from Creation to today. Tap a marker for a short explanation.</p>
-      <div class="project-card__actions" aria-label="Creation to Today links">
-        <a class="btn btn--primary" href="/timeline/">Open the timeline</a>
-      </div>
-    </div>
-  </li>
-  <li class="project-card">
     <a class="project-card__visual project-card__visual--contain" href="/caffeinatedClaw/">
       <img src="{{ '/caffeinatedClaw/cover.jpg' | relative_url }}" alt="Hermes Signal podcast cover art" width="1400" height="1400" loading="lazy" decoding="async">
     </a>
@@ -42,19 +30,6 @@ nav: projects
       <div class="project-card__actions" aria-label="Core Sample links">
         <a class="btn btn--primary" href="/core-sample/">Open the app</a>
         <a class="btn btn--secondary" href="https://github.com/caffeinatedjoe/core-sample">View source</a>
-      </div>
-    </div>
-  </li>
-  <li class="project-card">
-    <a class="project-card__visual" href="/shelf_showdown/">
-      <img src="{{ '/assets/img/shelf-showdown.png' | relative_url }}" alt="Shelf Showdown book ranking app" width="1280" height="800" loading="lazy" decoding="async">
-    </a>
-    <div class="project-card__body">
-      <h2>Shelf Showdown</h2>
-      <p>Drag up to five books into order at a time; runs merge into one ranked shelf.</p>
-      <div class="project-card__actions" aria-label="Shelf Showdown links">
-        <a class="btn btn--primary" href="/shelf_showdown/">Open the app</a>
-        <a class="btn btn--secondary" href="https://github.com/caffeinatedjoe/shelf_showdown">View source</a>
       </div>
     </div>
   </li>
