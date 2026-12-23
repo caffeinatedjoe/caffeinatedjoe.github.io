@@ -62,7 +62,7 @@ permalink: /
 <div class="home-bento-card__header">
 <img class="home-bento-card__icon home-bento-card__icon--app" src="{{ '/assets/img/core-sample-icon-180.png' | relative_url }}" alt="" width="72" height="72" loading="lazy" decoding="async">
 <div class="home-bento-card__headline">
-<p class="home-bento-card__title">Core Sample</p>
+<p class="home-bento-card__title"><a class="home-bento-card__primary" href="{{ '/core-sample/' | relative_url }}">Core Sample</a></p>
 <p class="home-bento-card__subtitle">iPhone-first Markdown notes PWA</p>
 </div>
 </div>
@@ -81,7 +81,7 @@ permalink: /
 <div class="home-bento-card__header">
 <img class="home-bento-card__icon home-bento-card__icon--podcast" src="{{ podcast_art | relative_url }}" alt="" width="72" height="72" loading="lazy" decoding="async">
 <div class="home-bento-card__headline">
-<h3 class="home-bento-card__title"><span data-ep-title>{{ ep.title }}</span></h3>
+<h3 class="home-bento-card__title"><a class="home-bento-card__primary" href="{{ ep.show_url | relative_url }}"><span data-ep-title>{{ ep.title }}</span></a></h3>
 <p class="home-bento-card__subtitle">Published {{ ep.published }} · {{ ep.duration }}</p>
 </div>
 </div>
