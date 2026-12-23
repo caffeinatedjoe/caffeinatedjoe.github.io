@@ -1,59 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="pipe-title pipe-desc">
-  <title id="pipe-title">Automated ripping pipeline</title>
-  <desc id="pipe-desc">From USB disc through MakeMKV, FFmpeg, verification, Jellyfin, and an ad-free projector launcher.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 942" role="img" aria-labelledby="pipe-title pipe-desc">
+  <title id="pipe-title">Disc-to-Jellyfin ripping pipeline</title>
+  <desc id="pipe-desc">Six steps: load a disc and message Grok Bot, rip with MakeMKV, identify with TheDiscDB and TMDb, encode with FFmpeg, verify with a full-decode integrity check, then publish to the Jellyfin library and clean up temp files.</desc>
   <defs>
     <style>
-      .box { fill: #f7f3ec; stroke: rgba(36,31,27,0.14); stroke-width: 1.5; }
-      .lbl { font-family: Outfit, Avenir Next, Segoe UI, sans-serif; font-size: 15px; font-weight: 600; fill: #241f1b; }
-      .sub { font-family: Outfit, Avenir Next, Segoe UI, sans-serif; font-size: 11.5px; font-weight: 500; fill: #5c554c; }
-      .arrow { stroke: #7c3e28; stroke-width: 3; fill: none; stroke-linecap: round; }
+      .t { font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif; fill: #241f1b; }
+      .h { font-size: 22px; font-weight: 650; }
+      .d { font-size: 16.5px; font-weight: 450; fill: #6b6259; }
+      .n { font-size: 17px; font-weight: 700; fill: #faf7f2; }
+      .hd { font-size: 26px; font-weight: 700; }
+      .hs { font-size: 16px; font-weight: 500; fill: #6b6259; }
+      .ft { font-size: 14px; font-weight: 500; fill: #6b6259; }
+      .card { fill: #faf7f2; stroke: #e2d8ca; stroke-width: 1.5; }
     </style>
   </defs>
-  <rect width="720" height="300" fill="#e7dccb" rx="12"/>
-  <rect x="12" y="12" width="696" height="276" rx="14" fill="#f3eee6" stroke="rgba(36,31,27,0.1)"/>
-  <!-- Row 1 -->
-  <g id="row1">
-    <rect class="box" x="24" y="44" width="118" height="72" rx="10"/>
-    <text class="lbl" x="83" y="76" text-anchor="middle">USB disc</text>
-    <text class="sub" x="83" y="96" text-anchor="middle">in the drive</text>
-
-    <path class="arrow" d="M148 80h28"/><polygon points="176,74 188,80 176,86" fill="#7c3e28"/>
-
-    <rect class="box" x="196" y="44" width="148" height="72" rx="10"/>
-    <text class="lbl" x="270" y="72" text-anchor="middle">MakeMKV</text>
-    <text class="sub" x="270" y="92" text-anchor="middle">TheDiscDB · TMDb</text>
-
-    <path class="arrow" d="M350 80h28"/><polygon points="378,74 390,80 378,86" fill="#7c3e28"/>
-
-    <rect class="box" x="398" y="44" width="148" height="72" rx="10"/>
-    <text class="lbl" x="472" y="72" text-anchor="middle">FFmpeg</text>
-    <text class="sub" x="472" y="92" text-anchor="middle">H.264 MKV + soft subs</text>
-
-    <path class="arrow" d="M552 80h28"/><polygon points="580,74 592,80 580,86" fill="#7c3e28"/>
-
-    <rect class="box" x="600" y="44" width="96" height="72" rx="10"/>
-    <text class="lbl" x="648" y="72" text-anchor="middle">Damage</text>
-    <text class="sub" x="648" y="92" text-anchor="middle">check</text>
+  <rect width="680" height="942" rx="16" fill="#f3eee6" stroke="#e2d8ca" stroke-width="1.5"/>
+  <text class="t hd" x="28" y="52">From disc to Jellyfin</text>
+  <text class="t hs" x="28" y="78">What happens after I load a disc and message Grok Bot</text>
+  <line x1="68" y1="208" x2="68" y2="231" stroke="#7c3e28" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="62,230 74,230 68,237" fill="#7c3e28"/>
+  <line x1="68" y1="342" x2="68" y2="365" stroke="#7c3e28" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="62,364 74,364 68,371" fill="#7c3e28"/>
+  <line x1="68" y1="476" x2="68" y2="499" stroke="#7c3e28" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="62,498 74,498 68,505" fill="#7c3e28"/>
+  <line x1="68" y1="610" x2="68" y2="633" stroke="#7c3e28" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="62,632 74,632 68,639" fill="#7c3e28"/>
+  <line x1="68" y1="744" x2="68" y2="767" stroke="#7c3e28" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="62,766 74,766 68,773" fill="#7c3e28"/>
+  <g id="step-1">
+    <rect class="card" x="28" y="104" width="624" height="104" rx="12"/>
+    <circle cx="68" cy="156" r="19" fill="#7c3e28"/>
+    <text class="t n" x="68" y="162" text-anchor="middle">1</text>
+    <line x1="108" y1="122" x2="108" y2="190" stroke="#e2d8ca" stroke-width="1.5"/>
+    <text class="t h" x="128" y="148">Load disc &amp; message Grok Bot</text>
+    <text class="t d" x="128" y="174">I put a disc in the USB drive</text>
+    <text class="t d" x="128" y="195">and ping the bot from my phone</text>
+    <g transform="translate(602 156)"><circle cx="0" cy="0" r="13" fill="none" stroke="#7c3e28" stroke-width="2"/><circle cx="0" cy="0" r="3.5" fill="#7c3e28"/><rect x="9" y="-4" width="11" height="18" rx="2" fill="#faf7f2" stroke="#7c3e28" stroke-width="2"/></g>
   </g>
-  <!-- Down arrow -->
-  <path class="arrow" d="M648 122v24"/><polygon points="642,146 648,158 654,146" fill="#7c3e28"/>
-  <!-- Row 2 (right to left flow continuation) -->
-  <g id="row2">
-    <rect class="box" x="520" y="178" width="176" height="72" rx="10"/>
-    <text class="lbl" x="608" y="208" text-anchor="middle">Jellyfin server</text>
-    <text class="sub" x="608" y="228" text-anchor="middle">library + scan</text>
-
-    <path class="arrow" d="M508 214h-28"/><polygon points="480,208 468,214 480,220" fill="#7c3e28"/>
-
-    <rect class="box" x="292" y="178" width="176" height="72" rx="10"/>
-    <text class="lbl" x="380" y="208" text-anchor="middle">Cleanup</text>
-    <text class="sub" x="380" y="228" text-anchor="middle">raw files removed</text>
-
-    <path class="arrow" d="M280 214h-28"/><polygon points="252,208 240,214 252,220" fill="#7c3e28"/>
-
-    <rect class="box" x="24" y="178" width="216" height="72" rx="10"/>
-    <text class="lbl" x="132" y="208" text-anchor="middle">Ad-free projector</text>
-    <text class="sub" x="132" y="228" text-anchor="middle">ADB · Projectivy Launcher</text>
+  <g id="step-2">
+    <rect class="card" x="28" y="238" width="624" height="104" rx="12"/>
+    <circle cx="68" cy="290" r="19" fill="#7c3e28"/>
+    <text class="t n" x="68" y="296" text-anchor="middle">2</text>
+    <line x1="108" y1="256" x2="108" y2="324" stroke="#e2d8ca" stroke-width="1.5"/>
+    <text class="t h" x="128" y="282">Rip</text>
+    <text class="t d" x="128" y="308">MakeMKV pulls the titles</text>
+    <text class="t d" x="128" y="329">off the disc</text>
+    <g transform="translate(602 290)"><rect x="-15" y="-9" width="30" height="18" rx="3" fill="none" stroke="#7c3e28" stroke-width="2"/><line x1="-9" y1="4" x2="9" y2="4" stroke="#7c3e28" stroke-width="2"/><circle cx="10" cy="-3" r="1.6" fill="#7c3e28"/></g>
   </g>
-  <text x="360" y="278" text-anchor="middle" font-family="Outfit, Avenir Next, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#6d655c">PowerShell scripts · portable MakeMKV · Jellyfin bundled ffprobe/ffmpeg</text>
+  <g id="step-3">
+    <rect class="card" x="28" y="372" width="624" height="104" rx="12"/>
+    <circle cx="68" cy="424" r="19" fill="#7c3e28"/>
+    <text class="t n" x="68" y="430" text-anchor="middle">3</text>
+    <line x1="108" y1="390" x2="108" y2="458" stroke="#e2d8ca" stroke-width="1.5"/>
+    <text class="t h" x="128" y="416">Identify</text>
+    <text class="t d" x="128" y="442">TheDiscDB and TMDb match titles</text>
+    <text class="t d" x="128" y="463">to real show, episode, or movie names</text>
+    <g transform="translate(602 424)"><path d="M-14 -8 h14 l12 8 l-12 8 h-14 z" fill="none" stroke="#7c3e28" stroke-width="2" stroke-linejoin="round"/><circle cx="-8" cy="0" r="2" fill="#7c3e28"/></g>
+  </g>
+  <g id="step-4">
+    <rect class="card" x="28" y="506" width="624" height="104" rx="12"/>
+    <circle cx="68" cy="558" r="19" fill="#7c3e28"/>
+    <text class="t n" x="68" y="564" text-anchor="middle">4</text>
+    <line x1="108" y1="524" x2="108" y2="592" stroke="#e2d8ca" stroke-width="1.5"/>
+    <text class="t h" x="128" y="550">Encode</text>
+    <text class="t d" x="128" y="576">FFmpeg makes a 1080p MKV</text>
+    <text class="t d" x="128" y="597">with soft subtitle tracks</text>
+    <g transform="translate(602 558)"><rect x="-15" y="-10" width="30" height="20" rx="2" fill="none" stroke="#7c3e28" stroke-width="2"/><path d="M-5 -6 l9 6 l-9 6 z" fill="#7c3e28"/><line x1="-11" y1="-10" x2="-11" y2="10" stroke="#7c3e28" stroke-width="1.5"/><line x1="11" y1="-10" x2="11" y2="10" stroke="#7c3e28" stroke-width="1.5"/></g>
+  </g>
+  <g id="step-5">
+    <rect class="card" x="28" y="640" width="624" height="104" rx="12"/>
+    <circle cx="68" cy="692" r="19" fill="#7c3e28"/>
+    <text class="t n" x="68" y="698" text-anchor="middle">5</text>
+    <line x1="108" y1="658" x2="108" y2="726" stroke="#e2d8ca" stroke-width="1.5"/>
+    <text class="t h" x="128" y="684">Verify</text>
+    <text class="t d" x="128" y="710">A full-decode integrity check</text>
+    <text class="t d" x="128" y="731">catches bad reads before deploy</text>
+    <g transform="translate(602 692)"><path d="M0 -14 L12 -9 V1 C12 8 6 12 0 14 C-6 12 -12 8 -12 1 V-9 Z" fill="none" stroke="#7c3e28" stroke-width="2" stroke-linejoin="round"/><path d="M-5 0 l4 4 l7 -8" fill="none" stroke="#7c3e28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <g id="step-6">
+    <rect class="card" x="28" y="774" width="624" height="104" rx="12"/>
+    <circle cx="68" cy="826" r="19" fill="#7c3e28"/>
+    <text class="t n" x="68" y="832" text-anchor="middle">6</text>
+    <line x1="108" y1="792" x2="108" y2="860" stroke="#e2d8ca" stroke-width="1.5"/>
+    <text class="t h" x="128" y="818">Publish &amp; clean up</text>
+    <text class="t d" x="128" y="844">Moves the file into the Jellyfin library,</text>
+    <text class="t d" x="128" y="865">deletes temp files, pings me when done</text>
+    <g transform="translate(602 826)"><path d="M-14 -10 h10 l3 4 h15 v16 h-28 z" fill="none" stroke="#7c3e28" stroke-width="2" stroke-linejoin="round"/><path d="M-5 3 l4 4 l7 -7" fill="none" stroke="#7c3e28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text class="t ft" x="340" y="916" text-anchor="middle">PowerShell scripts · portable MakeMKV · Jellyfin's bundled FFmpeg and ffprobe</text>
 </svg>

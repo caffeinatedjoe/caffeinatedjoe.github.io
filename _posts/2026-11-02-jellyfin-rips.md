@@ -13,11 +13,11 @@ nav: blog
 <figcaption class="post-figure__caption">Discs we already own, served up without another streaming subscription.</figcaption>
 </figure>
 
-My family does not chase every new streaming release. We cycle through a list of movies and shows we already know we like. When we do want something new, it is often not on whichever service we happen to pay for that month, and we end up renting or buying it anyway. We also own a pile of DVDs and Blu-rays. It was time to make those discs easy to watch on the smart projector in the living room, which runs Android TV and has a solid Jellyfin client.
+Really the only streaming platform we subscribe to, during colder and darker seasons of the year, is Disney+. When we are interested in a new release, if it's from Disney we'll just wait for it to land on the streaming platform, but movies from other studios we will end up renting or purchasing through Amazon. We also own a pile of DVDs and Blu-rays, though, and a lot of what we actually watch comes from that shelf. So I wanted to make those discs easy to pull up on the smart projector in the living room, or even streaming to our phones, without digging through cases every time someone wants to watch something.
 
 ## Why Jellyfin
 
-I looked at the usual self-hosted options and Jellyfin checked the most boxes with the least fuss. The UI is simple. There are no ads baked into the experience, no tie-ins to other platforms, and no slow creep toward another subscription tier. Plex fans can keep Plex. I was looking at you, Plex, when I picked Jellyfin.
+That meant picking a media server to host the library, and after looking at the usual self-hosted options, Jellyfin checked the most boxes with the least fuss. The interface is simple, there are no ads baked into the experience, and it doesn't tie you into anyone else's platform. Just as important to me, there's no slow creep towards another subscription or being locked out of my content (looking at you, Plex). The projector runs Android TV and already has a solid Jellyfin client, so it was a natural fit for the living room.
 
 <figure class="post-figure" markdown="0">
 <img src="{{ '/assets/img/jellyfin-tv-home.jpg' | relative_url }}" alt="Jellyfin home screen on a living-room projector with Next up and Continue watching rows" width="1400" height="788" loading="lazy" decoding="async">
@@ -26,13 +26,15 @@ I looked at the usual self-hosted options and Jellyfin checked the most boxes wi
 
 ## The hardware, and handing the laptop to Grok Bot
 
-Jellyfin lives on an older laptop with a crack down the screen. Such is life with kids. I started setting up ripping by hand right around when I began experimenting with Grok Bot. After a few evenings of babysitting MakeMKV and an encoder, it clicked that I could give the bot access to that machine and let it take over most of the heavy lifting.
+With the cost of compute and storage being so high right now, I wanted to see what we could do with hardware we already had around the house. In that case I opted to use an older laptop from 2013 with a cracked display (such is life with kids). It wasn't pretty, but it had more than enough power to run Jellyfin and work through a stack of discs.
 
-I spun up a dedicated Grok Bot for the job and gave it what it needed on the laptop: portable MakeMKV, Jellyfin's bundled FFmpeg and ffprobe, and a folder structure that matches how we browse the library. From then on the bot could reach in, run jobs, verify output, and ping me on my phone when it needed a physical nudge.
+I started setting up the ripping process by hand right around the time I began experimenting with Grok Bot. After a few evenings of babysitting MakeMKV and an encoder, it clicked that I could give the bot access to that laptop and let it take over most of the tedious work.
+
+So I spun up a dedicated Grok Bot for the job. The tools were already installed on the machine, including portable MakeMKV, the FFmpeg and ffprobe that ship with Jellyfin, and a folder structure that matches how we browse the library, so the bot simply found them and started using them. From then on it could reach into the laptop, run jobs, check its own output, and ping me on my phone when a disc needed to be changed out, or when the cheap Blu-ray drive's USB cable needed to be physically unplugged and replugged.
 
 ## Format and subtitle testing
 
-I did not want to re-rip the collection twice, so we spent real time on encode settings and subtitle behavior before batching dozens of discs.
+Before ripping dozens of discs, I wanted to make sure we wouldn't have to go back and do the whole collection a second time. So we spent real time testing encode settings and subtitle behavior first, and settled on the spec below before batching anything.
 
 <div class="encode-spec-card" markdown="0">
 <p class="encode-spec-card__title">Settled encode &amp; subtitle spec</p>
@@ -47,30 +49,36 @@ I did not want to re-rip the collection twice, so we spent real time on encode s
 </dl>
 </div>
 
-Soft subtitles turned out to matter more than I expected. After the kids go to bed we often watch with the volume low. Toggleable English subs beat burned-in text that you cannot turn off during daytime rewatches with the kids.
+Subtitles turned out to matter more than I expected. After the kids go to bed, we often watch with the volume low, so being able to toggle on English subtitles is really handy. At the same time, keeping them as soft tracks means they aren't burned into the picture during daytime rewatches with the kids.
 
 ## Automated ripping workflow
 
-Grok Bot wrote detached PowerShell scripts around the tools instead of one giant interactive session. The flow is boring on purpose, which is what you want when you are feeding it disc after disc.
+Once the settings were locked in, the next step was getting the bot to repeat the same process reliably, disc after disc. Instead of running one long interactive session, Grok Bot wrote a set of PowerShell scripts that run on their own in the background, with each script handling one part of the job. That keeps things simple, and when something does go wrong, it's easy to see which step it happened in.
 
-MakeMKV pulls titles off the USB drive. TheDiscDB and TMDb help map disc titles to real episode names so "Title 7" becomes the correct season and episode in the library. FFmpeg transcodes into the MKV spec above. A full-decode damage checker catches glitches before files land in Jellyfin; for scratched discs there is a slower recovery path in the spirit of `ddrescue` before we give up. When an episode passes verification, raw intermediates get deleted automatically so the laptop's small SSD does not fill up.
+The process starts with MakeMKV, which pulls the titles off the disc in the USB drive. Those titles usually come off the disc with generic names like "Title 7," so the bot uses TheDiscDB and TMDb to match them to the real show, season, and episode, or to the right movie. FFmpeg then encodes each title into the MKV spec above. Before anything goes into the library, a full-decode check plays through the file to catch read errors, and for scratched discs there's a slower recovery pass, similar to `ddrescue`, that the bot can try before we give up. Once an episode or movie passes the check, it gets moved into the Jellyfin library and the raw intermediate files are deleted, which matters because the laptop's SSD is small and fills up fast.
 
 <figure class="post-figure" markdown="0">
-<img src="{{ '/assets/img/jellyfin-pipeline.svg' | relative_url }}" alt="Pipeline diagram: USB disc, MakeMKV with TheDiscDB and TMDb, FFmpeg, damage check, cleanup, Jellyfin server, and Projectivy on the projector" width="720" height="300" loading="lazy" decoding="async">
-<figcaption class="post-figure__caption">End-to-end pipeline the bot runs on the Jellyfin laptop.</figcaption>
+<img src="{{ '/assets/img/jellyfin-pipeline.svg' | relative_url }}" alt="Six-step disc-to-Jellyfin pipeline: load a disc and message Grok Bot, rip with MakeMKV, identify with TheDiscDB and TMDb, encode with FFmpeg, verify with a full-decode integrity check, then publish to the Jellyfin library and clean up temp files." width="680" height="942" style="max-width: 100%; height: auto;" loading="lazy" decoding="async">
+<figcaption class="post-figure__caption">The disc-to-Jellyfin pipeline Grok Bot runs on the laptop, from loading a disc to cleaning up the temp files.</figcaption>
 </figure>
 
-Not every disc cooperates. Some Blu-rays fail at the same timestamp no matter how gently you clean them. The bot tries the slow rescue pass, stops before the USB bridge hangs again, and asks whether to move on. One long movie was too big to stage as a raw rip on disk; the bot encoded straight from the disc so the drive had to stay loaded for the whole job, but it worked. When a disc is a lost cause, we skip it and keep the queue moving.
+## Edge cases
+
+Of course, not every disc cooperates. Most of the problems we've run into come down to the cheap USB Blu-ray drive, which just isn't able to read every disc reliably. Some Blu-rays fail at the same timestamp no matter how carefully you clean them, and a bad read can leave the drive in a state where Windows loses it until the cable is unplugged and plugged back in.
+
+We tried a few things to get around this. When a disc fails, the bot runs the slower rescue pass to see if it can read past the bad spot, and it stops that pass before the USB connection hangs again. For one long movie, the raw rip was too big to stage on the laptop's drive, so the bot encoded straight from the disc instead. That meant the disc had to stay loaded for the whole encode, but it worked. The rescue attempts didn't save every problem disc, though, and when a disc turns out to be a lost cause, we skip it and keep the queue moving.
+
+Even though some of those attempts didn't pan out, they did lead to a more robust process. The full-decode integrity check now runs before anything gets deployed to Jellyfin, so a file with a bad read doesn't quietly end up in the library. When a disc fails, the bot stops and asks whether to retry or move on, rather than pushing a broken file through. The cheap drive is still the weak link, but a bad disc no longer turns into a bad file in Jellyfin.
 
 ## Day to day
 
-Once the scripts were trusted, the routine got stupidly simple. Drop a disc in the USB drive, text Grok Bot from my phone, and wait for the episode or movie to show up in the Jellyfin app on the projector. Swap discs when the bot says the drive is free. Unplug and replug the hub when Windows decides to lose the drive. Click Install on the remote when something on the projector side needs a human button press. That is most of my role now.
+Once I trusted the scripts, the day-to-day routine got about as simple as it could be. I drop a disc in the USB drive, text Grok Bot from my phone, and wait for the episode or movie to show up in the Jellyfin app on the projector. When the bot tells me the drive is free, I swap in the next disc, and if Windows loses track of the drive, I unplug and replug the USB cable. That's most of my role now.
 
 ## Beyond ripping: library layout and an ad-free projector
 
-Ripping was only half the living-room win. I also had the bot tune Jellyfin's presentation a bit, the kind of small layout and style tweaks that are tedious when you are clicking through admin screens on a cracked laptop.
+Getting the discs ripped was only half of what made the living room setup pleasant to use. I also had the bot tune Jellyfin's presentation a bit, which is the kind of small layout and styling work that gets tedious when you're clicking through admin screens on a cracked laptop.
 
-The projector stick shipped with a stock Android TV launcher full of promoted rows. Around certain holidays the home screen ads drift into horror movie territory, which is not what you want when kids are navigating to cartoons. From the Jellyfin laptop the bot scanned the local network, found the Epson Android TV stick, connected over ADB, disabled the bloat we do not use, and set Projectivy Launcher as the default home screen. The spammy rows are gone. Jellyfin is one click away.
+The projector itself needed some attention too. The projector stick shipped with a stock Android TV launcher full of promoted rows, and around certain holidays those home screen ads drift into horror movie territory, which isn't what you want when the kids are looking for cartoons. Working from the Jellyfin laptop, the bot scanned the local network, found the Epson Android TV stick, connected over ADB, disabled the bloat we don't use, and set Projectivy Launcher as the default home screen. The spammy rows are gone, and Jellyfin is one click away.
 
 <figure class="post-figure" markdown="0">
 <img src="{{ '/assets/img/jellyfin-projectivy-home.jpg' | relative_url }}" alt="Projectivy Launcher home screen on the projector with a small grid of app icons" width="1400" height="788" loading="lazy" decoding="async">
@@ -79,6 +87,6 @@ The projector stick shipped with a stock Android TV launcher full of promoted ro
 
 ## Takeaway
 
-This felt less like "AI magic" and more like hiring a super knowledgeable intern, then tossing them at a messy home lab problem. They do the research, write the scripts, run the overnight jobs, and guide you whenever the job still needs hands: swapping a disc, freeing a stuck drive, tapping OK on the TV remote.
+Looking back, this felt less like "AI magic" and more like handing a messy home lab problem to a very capable helper. The bot did the research, wrote the scripts, ran the overnight jobs, and figured out problems on its own, while I mostly stepped in for the parts that needed someone physically there, like swapping a disc, freeing a stuck drive, or tapping OK on the TV remote.
 
-People will need a phrase for that split, where the agent is the brain and you are the reliable pair of hands on the other end of the chat. **Meat proxy** is the term I have started using. You will probably hear it more as agents move from demos into chores people actually avoid.
+I've heard the term **"meat proxy"** used for this kind of arrangement, and I think it's very apt for my role on a project like this. The AI did everything on its own, exploring and problem solving along the way, and I'm really only involved because it needs a set of hands in the real world.
