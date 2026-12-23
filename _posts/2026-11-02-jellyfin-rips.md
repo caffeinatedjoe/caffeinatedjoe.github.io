@@ -58,7 +58,10 @@ Once the settings were locked in, the next step was getting the bot to repeat th
 The process starts with MakeMKV, which pulls the titles off the disc in the USB drive. Those titles usually come off the disc with generic names like "Title 7," so the bot uses TheDiscDB and TMDb to match them to the real show, season, and episode, or to the right movie. FFmpeg then encodes each title into the MKV spec above. Before anything goes into the library, a full-decode check plays through the file to catch read errors, and for scratched discs there's a slower recovery pass, similar to `ddrescue`, that the bot can try before we give up. Once an episode or movie passes the check, it gets moved into the Jellyfin library and the raw intermediate files are deleted, which matters because the laptop's SSD is small and fills up fast.
 
 <figure class="post-figure" markdown="0">
-<img src="{{ '/assets/img/jellyfin-pipeline.svg' | relative_url }}" alt="Six-step disc-to-Jellyfin pipeline: load a disc and message Grok Bot, rip with MakeMKV, identify with TheDiscDB and TMDb, encode with FFmpeg, verify with a full-decode integrity check, then publish to the Jellyfin library and clean up temp files." width="680" height="942" style="max-width: 100%; height: auto;" loading="lazy" decoding="async">
+<picture>
+<source media="(min-width: 640px)" srcset="{{ '/assets/img/jellyfin-pipeline-desktop.svg' | relative_url }}" width="920" height="490">
+<img src="{{ '/assets/img/jellyfin-pipeline.svg' | relative_url }}" alt="Six-step workflow from loading a disc and messaging Grok Bot through ripping, identifying, encoding, verifying, and publishing to Jellyfin while cleaning up temp files." width="680" height="942" style="width: 100%; height: auto;" loading="lazy" decoding="async">
+</picture>
 <figcaption class="post-figure__caption">The disc-to-Jellyfin pipeline Grok Bot runs on the laptop, from loading a disc to cleaning up the temp files.</figcaption>
 </figure>
 

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="920" height="490" role="img" aria-labelledby="title desc">
+  <title id="title">From disc to Jellyfin — desktop workflow</title>
+  <desc id="desc">Six-step left-to-right two-row pipeline from loading a disc and messaging Grok Bot through ripping with MakeMKV, identifying with TheDiscDB and TMDb, encoding with FFmpeg, verifying with a full-decode check, and publishing to Jellyfin while cleaning up temp files.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f3eee6; stroke: #e2d8ca; stroke-width: 1.5; }
+      .card { fill: #faf7f2; stroke: #dfd4c4; stroke-width: 1.5; }
+      .title { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 24px; font-weight: 700; fill: #241f1b; }
+      .subtitle { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13.5px; font-weight: 400; fill: #6b6259; }
+      .badge { fill: #7c3e28; }
+      .badge-num { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #faf7f2; text-anchor: middle; dominant-baseline: central; }
+      .step-title { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 700; fill: #241f1b; }
+      .step-desc { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 400; fill: #5e554d; }
+      .footer { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 400; fill: #7a7066; text-anchor: middle; }
+      .arrow { fill: none; stroke: #7c3e28; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-head { fill: #7c3e28; }
+      .icon { fill: none; stroke: #7c3e28; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" class="arrow-head"/>
+    </marker>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="1" y="1" width="918" height="488" rx="18" class="bg"/>
+
+  <!-- Header -->
+  <text x="32" y="42" class="title">From disc to Jellyfin</text>
+  <text x="32" y="64" class="subtitle">What happens after I load a disc and message Grok Bot</text>
+
+  <!-- ROW 1: y=92..234 (height 142), cols: x=32 (w=258), x=331 (w=258), x=630 (w=258) -->
+  <!-- Step 1 -->
+  <g>
+    <rect x="32" y="92" width="258" height="142" rx="14" class="card"/>
+    <circle cx="58" cy="120" r="13" class="badge"/>
+    <text x="58" y="120.5" class="badge-num">1</text>
+    <!-- Disc + phone icon -->
+    <g transform="translate(248, 108)" class="icon">
+      <circle cx="10" cy="12" r="9"/>
+      <circle cx="10" cy="12" r="2.5"/>
+      <rect x="18" y="7" width="8" height="13" rx="1.8"/>
+    </g>
+    <text x="48" y="156" class="step-title">Load disc &amp; ping bot</text>
+    <text x="48" y="179" class="step-desc">Put a disc in the USB drive</text>
+    <text x="48" y="198" class="step-desc">and message Grok Bot from</text>
+    <text x="48" y="217" class="step-desc">my phone</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="292" y1="163" x2="325" y2="163" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- Step 2 -->
+  <g>
+    <rect x="331" y="92" width="258" height="142" rx="14" class="card"/>
+    <circle cx="357" cy="120" r="13" class="badge"/>
+    <text x="357" y="120.5" class="badge-num">2</text>
+    <!-- Optical drive icon -->
+    <g transform="translate(546, 111)" class="icon">
+      <rect x="1" y="3" width="24" height="13" rx="2.5"/>
+      <line x1="5" y1="12" x2="18" y2="12"/>
+      <circle cx="21" cy="7.5" r="1" fill="#7c3e28" stroke="none"/>
+    </g>
+    <text x="347" y="156" class="step-title">Rip</text>
+    <text x="347" y="179" class="step-desc">MakeMKV pulls the raw</text>
+    <text x="347" y="198" class="step-desc">video titles off the disc</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="591" y1="163" x2="624" y2="163" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- Step 3 -->
+  <g>
+    <rect x="630" y="92" width="258" height="142" rx="14" class="card"/>
+    <circle cx="656" cy="120" r="13" class="badge"/>
+    <text x="656" y="120.5" class="badge-num">3</text>
+    <!-- Tag icon -->
+    <g transform="translate(845, 110)" class="icon">
+      <path d="M 2 5 L 15 5 L 23 11.5 L 15 18 L 2 18 Z"/>
+      <circle cx="7.5" cy="11.5" r="1.4" fill="#7c3e28" stroke="none"/>
+    </g>
+    <text x="646" y="156" class="step-title">Identify</text>
+    <text x="646" y="179" class="step-desc">TheDiscDB and TMDb match</text>
+    <text x="646" y="198" class="step-desc">titles to real show, episode,</text>
+    <text x="646" y="217" class="step-desc">or movie names</text>
+  </g>
+
+  <!-- Zig-zag connector: Step 3 bottom center (759, 234) -> channel y=266 -> Step 4 top center (161, 298) -->
+  <path d="M 759 236 L 759 258 Q 759 266 751 266 L 169 266 Q 161 266 161 274 L 161 292" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- ROW 2: y=298..440 (height 142) -->
+  <!-- Step 4 -->
+  <g>
+    <rect x="32" y="298" width="258" height="142" rx="14" class="card"/>
+    <circle cx="58" cy="326" r="13" class="badge"/>
+    <text x="58" y="326.5" class="badge-num">4</text>
+    <!-- Film/play frame icon -->
+    <g transform="translate(247, 316)" class="icon">
+      <rect x="1" y="2" width="24" height="16" rx="2.5"/>
+      <line x1="6" y1="2" x2="6" y2="18"/>
+      <line x1="20" y1="2" x2="20" y2="18"/>
+      <polygon points="11,7 16,10 11,13" fill="#7c3e28" stroke="none"/>
+    </g>
+    <text x="48" y="362" class="step-title">Encode</text>
+    <text x="48" y="385" class="step-desc">FFmpeg builds a 1080p MKV</text>
+    <text x="48" y="404" class="step-desc">with soft subtitle tracks</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="292" y1="369" x2="325" y2="369" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- Step 5 -->
+  <g>
+    <rect x="331" y="298" width="258" height="142" rx="14" class="card"/>
+    <circle cx="357" cy="326" r="13" class="badge"/>
+    <text x="357" y="326.5" class="badge-num">5</text>
+    <!-- Shield check icon -->
+    <g transform="translate(549, 315)" class="icon">
+      <path d="M 11 2 L 20 5.5 L 20 11.5 C 20 16.5 16 20 11 22 C 6 20 2 16.5 2 11.5 L 2 5.5 Z"/>
+      <polyline points="7.5,11.5 10,14 14.8,9"/>
+    </g>
+    <text x="347" y="362" class="step-title">Verify</text>
+    <text x="347" y="385" class="step-desc">Full-decode integrity check</text>
+    <text x="347" y="404" class="step-desc">catches bad reads before</text>
+    <text x="347" y="423" class="step-desc">anything lands in Jellyfin</text>
+  </g>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="591" y1="369" x2="624" y2="369" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- Step 6 -->
+  <g>
+    <rect x="630" y="298" width="258" height="142" rx="14" class="card"/>
+    <circle cx="656" cy="326" r="13" class="badge"/>
+    <text x="656" y="326.5" class="badge-num">6</text>
+    <!-- Folder check icon -->
+    <g transform="translate(845, 316)" class="icon">
+      <path d="M 2 5 C 2 3.8 3 3 4.2 3 L 9.5 3 L 11.5 5.5 L 21.8 5.5 C 23 5.5 24 6.4 24 7.6 L 24 17 C 24 18.2 23 19 21.8 19 L 4.2 19 C 3 19 2 18.2 2 17 Z"/>
+      <polyline points="9,12.5 11.5,15 16.5,10"/>
+    </g>
+    <text x="646" y="362" class="step-title">Publish &amp; clean up</text>
+    <text x="646" y="385" class="step-desc">Moves file to Jellyfin, deletes</text>
+    <text x="646" y="404" class="step-desc">temp files, and pings me</text>
+    <text x="646" y="423" class="step-desc">when the drive is free</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="460" y="468" class="footer">PowerShell scripts · portable MakeMKV · Jellyfin's bundled FFmpeg and ffprobe</text>
+</svg>
