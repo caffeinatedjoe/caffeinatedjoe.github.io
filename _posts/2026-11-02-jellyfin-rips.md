@@ -9,7 +9,7 @@ nav: blog
 ---
 
 <figure class="post-figure" markdown="0">
-<img src="{{ '/assets/img/jellyfin-rips-hero.svg' | relative_url }}" alt="Graphic linking a home disc, a crystalline play mark, and a projector screen" width="800" height="320" loading="eager" decoding="async">
+<img src="{{ '/assets/img/jellyfin-tv-home.jpg' | relative_url }}" alt="Jellyfin home screen on a living-room projector with Next up and Continue watching rows" width="1400" height="788" loading="eager" decoding="async">
 <figcaption class="post-figure__caption">Discs we already own, served up without another streaming subscription.</figcaption>
 </figure>
 
@@ -18,11 +18,6 @@ Really the only streaming platform we subscribe to, during colder and darker sea
 ## Why Jellyfin
 
 That meant picking a media server to host the library, and after looking at the usual self-hosted options, Jellyfin checked the most boxes with the least fuss. The interface is simple, there are no ads baked into the experience, and it doesn't tie you into anyone else's platform. Just as important to me, there's no slow creep towards another subscription or being locked out of my content (looking at you, Plex). The projector runs Android TV and already has a solid Jellyfin client, so it was a natural fit for the living room.
-
-<figure class="post-figure" markdown="0">
-<img src="{{ '/assets/img/jellyfin-tv-home.jpg' | relative_url }}" alt="Jellyfin home screen on a living-room projector with Next up and Continue watching rows" width="1400" height="788" loading="lazy" decoding="async">
-<figcaption class="post-figure__caption">Jellyfin on the living-room projector: ripped discs under Next up and Continue watching, with no ads or upsells.</figcaption>
-</figure>
 
 ## The hardware, and handing the laptop to Grok Bot
 
