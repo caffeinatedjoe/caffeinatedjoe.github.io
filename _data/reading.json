@@ -1,7 +1,13 @@
 {
-  "total_label": "489 books",
-  "year_2026_label": "54 books",
+  "total_label": "490 books",
+  "year_2026_label": "55 books",
   "recent": [
+    {
+      "title": "ESV Hear the Word Audio Bible",
+      "author": "Crossway",
+      "read": "December 29, 2026",
+      "cover": "/alternate/covers/thumbs/ESV%20Hear%20the%20Word%20Audio%20Bible%20--%20Crossway.jpg"
+    },
     {
       "title": "Last Ride",
       "author": "Craig Alanson",
@@ -49,12 +55,6 @@
       "author": "Leonie Swann",
       "read": "October 12, 2026",
       "cover": "/alternate/covers/thumbs/Three%20Bags%20Full%20--%20Leonie%20Swann.jpg"
-    },
-    {
-      "title": "The Book of Elon",
-      "author": "Eric Jorgenson",
-      "read": "October 5, 2026",
-      "cover": "/alternate/covers/thumbs/The%20Book%20of%20Elon%20--%20Eric%20Jorgenson.jpg"
     }
   ]
 }
